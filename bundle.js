@@ -3987,6 +3987,15 @@ const GRADED_NA = {
 };
 
 ;
+/* data-graded-more */
+// Graded prices found on other sites, used only while data-graded.js has none for that exact card.
+// [company, grade, sales (0 = site's value, count not given), price, date checked or latest sale, site, link]
+const GRADED_MORE = {
+"nba26|262|Base|":[["PSA","10",8,239,"2026-12-31","SlabDigest","https://slabdigest.com/releases/2026-27-topps-basketball/"],["PSA","9",0,80,"2027-01-01","CardWire","https://cardwire.com/cards/basketball"]],
+};
+for (const k in GRADED_MORE) if (!GRADED[k]) { GRADED[k] = GRADED_MORE[k]; delete GRADED_NA[k]; }
+
+;
 /* data-names */
 // Names for every number on each base checklist, so ghost cards can say who is missing.
 // One row per number, in order: name|team|flag|note  (flag r = rookie card, d = rookie debut)
@@ -9094,9 +9103,22 @@ window.PIC = (() => {
   const gradedBlock = (c) => {
     const key = [c.set, c.num === "Unnumbered" ? c.player : c.num, c.parallel, c.insert || ""].join("|"), g = GRADED[key];
     if (!g) return `<div class="graded"><h3>If graded</h3><p class="explain">${GRADED_NA[key] ? "Graded prices are not available for this exact card yet." : "No graded sales of this exact card found in the past year."}</p></div>`;
-    const row = (r) => `<li><b>${r[0]} ${r[1]}</b><span class="gp">$${r[3].toFixed(2)}</span><small>${r[2]} sale${r[2] === 1 ? "" : "s"}</small>${r[4] ? `<em>${r[2] === 1 ? "Sold in" : "Latest sale"} ${sayDate(r[4])}</em>` : ""}</li>`;
+    const row = (r) => `<li><b>${r[0]} ${r[1]}</b><span class="gp">$${r[3].toFixed(2)}</span><small>${r[2] ? `${r[2]} sale${r[2] === 1 ? "" : "s"}` : "value"}</small>${r[5] ? `<em>As of ${sayDate(r[4])}, from <a href="${r[6]}" target="_blank" rel="noopener">${esc(r[5])}</a></em>` : r[4] ? `<em>${r[2] === 1 ? "Sold in" : "Latest sale"} ${sayDate(r[4])}</em>` : ""}</li>`;
     return `<div class="graded"><h3>If graded</h3><ul>${g.slice(0, 4).map(row).join("")}</ul>${g.length > 4 ? `<details><summary>Show ${g.length - 4} more grade${g.length > 5 ? "s" : ""}</summary><ul>${g.slice(4).map(row).join("")}</ul></details>` : ""}
-            <p class="explain">Middle (median) sold price for each grade over the past year. Your copy is ungraded, so these do not count toward your total.</p></div>`;
+            <p class="explain">${g[0][5] ? "Recent graded prices from the sites named above." : "Middle (median) sold price for each grade over the past year."} Your copy is ungraded, so these do not count toward your total.</p>${gradeNote(c)}</div>`;
+  };
+  const gradeNote = (c) => { const r = gradeOf(c, PSA_FEES.value[0]); return r && r.gain > 0 ? `<p class="gnote"><b>${r.tier === "yes" ? "Worth a grading look." : `Possible, but based on only ${r.ten[2]} sale${r.ten[2] === 1 ? "" : "s"}.`}</b> A PSA 10 would leave about ${money(r.gain)} after the ${money(PSA_FEES.value[0])} fee.${r.gain9 == null ? "" : r.gain9 > 0 ? ` Even a PSA 9 would leave about ${money(r.gain9)}.` : ` A PSA 9 would lose about ${money(-r.gain9)}.`}</p>` : ""; };
+  // Worth Grading: PSA's own per-card fees. The list works itself out from SOLD and GRADED, so new prices move cards by themselves
+  const PSA_FEES = { value: [39.99, "PSA Value", "no membership needed"], bulk: [31.99, "PSA Bulk", "Collectors Club members, 15 cards or more"] };
+  const PSA_CHECKED = "2027-01-01";
+  const gradeKey = (c) => [c.set, c.num === "Unnumbered" ? c.player : c.num, c.parallel, c.insert || ""].join("|");
+  const gradeOf = (c, fee) => {
+    const g = GRADED[gradeKey(c)], psa = (n) => g && g.find((r) => r[0] === "PSA" && r[1] === n);
+    const ten = psa("10"), raw = mid(c); if (!ten || raw == null) return null;
+    const nine = psa("9"), gain = ten[3] - raw - fee, gain9 = nine ? nine[3] - raw - fee : null;
+    const jump = ten[3] >= 20 && ten[3] >= raw * 5;
+    const tier = gain > 0 ? (ten[2] > 2 ? "yes" : "one") : jump ? "gap" : null;
+    return tier && { c, raw, ten, nine, gain, gain9, tier, x: ten[3] / raw };
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const fmtDate = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -10298,6 +10320,34 @@ window.PIC = (() => {
     </section>`;
   }
 
+  /* ---------- Worth Grading ---------- */
+  function renderGrading() {
+    const plan = state.gfee || "value", [fee, feeName, feeWho] = PSA_FEES[plan], seen = new Set();
+    const all = CARDS.filter((c) => { const k = gradeKey(c); return !seen.has(k) && seen.add(k); }).map((c) => gradeOf(c, fee)).filter(Boolean);
+    const copies = (c) => CARDS.filter((o) => gradeKey(o) === gradeKey(c)).length;
+    const pick = (t, by) => all.filter((r) => r.tier === t).sort(by);
+    const yes = pick("yes", (a, b) => b.gain - a.gain), one = pick("one", (a, b) => b.gain - a.gain), gap = pick("gap", (a, b) => b.ten[3] - a.ten[3]);
+    const sale = (r) => r[2] ? `${r[2]} sale${r[2] === 1 ? "" : "s"}` : "value", sign = (n) => `${n < 0 ? "-" : "+"}$${Math.abs(n).toFixed(2)}`;
+    const row = (r) => { const c = cityCard(r.c), n = copies(r.c); return `<button type="button" class="gr" data-card="${c.id}">
+        <img ${PIC.thumb(c)} alt="">
+        <span class="gr-main"><b>${esc(c.player)} ${/^\d/.test(c.num) ? "#" : ""}${esc(c.num)}</b><span class="gr-sub">${esc([c.product, c.insert, isParallel(c) ? c.parallel : ""].filter(Boolean).join(" · "))}${c.rookie ? " · Rookie" : ""}${n > 1 ? ` · ${n} copies` : ""}</span></span>
+        <span class="gr-nums"><span><small>Ungraded</small><b>$${r.raw.toFixed(2)}</b><small>${soldOf(r.c) ? "sold" : "estimate"}</small></span><span><small>PSA 9</small><b>${r.nine ? "$" + r.nine[3].toFixed(2) : "None"}</b><small>${r.nine ? sale(r.nine) : "no sales yet"}</small></span><span><small>PSA 10</small><b>$${r.ten[3].toFixed(2)}</b><small>${sale(r.ten)}</small></span></span>
+        <span class="gr-gain"><span class="${r.gain > 0 ? "up" : "down"}">PSA 10: <b>${sign(r.gain)}</b></span>${r.gain9 == null ? "" : `<span class="${r.gain9 > 0 ? "up" : "down"}">PSA 9: <b>${sign(r.gain9)}</b></span>`}</span></button>`; };
+    const sec = (title, note, rows, lim) => !rows.length ? "" : `<div class="section grs"><h2>${title} <span class="n">${rows.length}</span></h2><p class="explain">${note}</p>${rows.slice(0, lim).map(row).join("")}${rows.length > lim ? `<details class="gr-more"><summary>Show ${rows.length - lim} more</summary>${rows.slice(lim).map(row).join("")}</details>` : ""}</div>`;
+    const na = CARDS.filter((c) => GRADED_NA[gradeKey(c)]).length;
+    app.innerHTML = `<section class="view">
+      <div class="head"><div><h1>Worth Grading</h1><p>Cards that sell for far more once graded. Plus or minus is what is left after the grading fee and the card's ungraded price.</p></div></div>
+      <div class="row rlbar" role="group" aria-label="Grading fee">${Object.entries(PSA_FEES).map(([k, f]) => `<button type="button" class="chip" data-gfee="${k}" aria-pressed="${k === plan}">${f[1]} $${f[0]}</button>`).join("")}</div>
+      <div class="section gr-tips"><p><b>A PSA 10 needs a near perfect card.</b> Check centering, all four corners, edges and the surface under a bright light first. If one is off, count on a PSA 9 or lower, and for most of these a 9 loses money.</p>
+        <p class="explain">Using ${feeName} at $${fee} a card (${feeWho}), from <a href="https://www.psacard.com/services/tradingcardgrading" target="_blank" rel="noopener">PSA's price list</a>, checked ${fmtDate(PSA_CHECKED)}. Shipping, insurance and selling fees are extra. Graded prices are middle prices from the past year, from <a href="https://www.thecardapi.com" target="_blank" rel="noopener">The Card API</a>, or another site when the card's page says so.</p></div>
+      ${sec("Best bets", "A PSA 10 beats the fee, backed by at least 3 sales.", yes, 30)}
+      ${sec("Promising, but only 1 or 2 sales", "A PSA 10 beat the fee, but so few have sold that the price could be a fluke. Look for more sales before you send one.", one, 20)}
+      ${sec("Big jump, but the fee is bigger", "Graded copies sell for at least 5 times more, but not enough to cover the fee. Only worth it for your own collection.", gap, 12)}
+      ${all.length ? "" : `<div class="empty-state">No cards clear the bar right now.</div>`}
+      ${na ? `<p class="explain">${na} cards have no graded prices looked up yet. They will show up here by themselves once those prices are added.</p>` : ""}
+    </section>`;
+  }
+
   /* ---------- Links ---------- */
   function renderLinks() {
     app.innerHTML = `<section class="view">
@@ -10308,7 +10358,7 @@ window.PIC = (() => {
   }
 
   /* ---------- Router ---------- */
-  const VIEWS = { collection: renderCollection, binder: renderBinder, stats: renderStats, sets: renderSets, relook: renderRelook, links: renderLinks };
+  const VIEWS = { collection: renderCollection, binder: renderBinder, stats: renderStats, sets: renderSets, grading: renderGrading, relook: renderRelook, links: renderLinks };
   let current = "collection";
   function go(tab) {
     if (!VIEWS[tab]) tab = "collection";
@@ -10372,6 +10422,7 @@ window.PIC = (() => {
     const g = e.target.closest("[data-chkg]");
     if (g) { e.stopPropagation(); const ids = g.dataset.chkg.split(","), v = g.dataset.v; const allSet = ids.every((id) => CHECK[id] === v); ids.forEach((id) => { if (allSet) delete CHECK[id]; else CHECK[id] = v; }); updateRelookCount(); renderRelook(); return; }
     if (e.target.closest("[data-goerr]")) { state.on.clear(); state.on.add("error"); go("collection"); return; }
+    const gf = e.target.closest("[data-gfee]"); if (gf) { state.gfee = gf.dataset.gfee; renderGrading(); return; }
     const f = e.target.closest("[data-rlf]"); if (f) { state.rlf = f.dataset.rlf; renderRelook(); }
   }, true);
   let start = "collection"; try { start = (location.hash || "").slice(1) || "collection"; } catch (e) {}
