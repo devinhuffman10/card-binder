@@ -1003,3 +1003,6 @@ img[data-wait] { background: linear-gradient(100deg, rgba(140,155,180,.14) 35%, 
 .hero.haspark .sub, .hero.haspark h1 { text-shadow: 0 0 3px rgba(0,0,0,.95), 0 1px 8px rgba(0,0,0,.9), 0 0 18px rgba(0,0,0,.75); }
 /* where the card sits at home, first line of Card facts */
 .fact.where { grid-column: 1 / -1; }
+
+/* price is a guess, not a sold average */
+.est { font-weight: 500; opacity: .7; font-size: .85em; }
