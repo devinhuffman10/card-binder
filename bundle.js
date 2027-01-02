@@ -8488,6 +8488,166 @@ function parkFor(c) {
 }
 
 ;
+/* data-checks */
+// What to look for on cards that need a look, how much it matters, and what it does to the value.
+const CHECKS = {
+"f90-353": {
+"level": "check",
+"title": "Yellow \"90\" in the Fleer logo",
+"imp": "High",
+"eff": "plus",
+"look": "The small \"90\" beside FLEER, top left of the front. The rare version has it in yellow. The regular one is red.",
+"yours": "Red, so this looks like the regular card.",
+"yes": "A big benefit. This is the best-known rare version in the set. Wax Pack Gods lists it at $35 to $40, and prices move around a lot because so few come up for sale.",
+"no": "No change. It is a regular card worth pocket change.",
+"text": "The small \"90\" beside FLEER, top left of the front. The rare version has it in yellow. The regular one is red. Red, so this looks like the regular card.",
+"src": "https://waxpackgods.com/1990-fleer-baseball-cards-most-valuable/",
+"compare": "1990 Fleer Dave Martinez 353 yellow 90"
+},
+"f90-653": {
+"level": "check",
+"title": "Blank bottom half",
+"imp": "Medium",
+"eff": "plus",
+"look": "The bottom half of the front. On the error, it was never printed and is blank.",
+"yours": "Fully printed, so this looks like the regular card.",
+"yes": "A benefit. One longtime error collector had seen only a single copy. There is no steady price for it.",
+"no": "No change. Regular value.",
+"text": "The bottom half of the front. On the error, it was never printed and is blank. Fully printed, so this looks like the regular card.",
+"compare": "1990 Fleer DeShields Grimsley 653 blank error"
+},
+"f90-474": {
+"level": "check",
+"title": "Pink name banner",
+"imp": "Medium",
+"eff": "plus",
+"look": "The banner with his name and position. The rare version is pink. The regular one is yellow.",
+"yours": "Yellow, so this looks like the regular card.",
+"yes": "A benefit. Few copies are known, so error collectors look for it, but there is no steady price.",
+"no": "No change. Regular value.",
+"text": "The banner with his name and position. The rare version is pink. The regular one is yellow. Yellow, so this looks like the regular card.",
+"compare": "1990 Fleer Jose Lind 474 pink banner"
+},
+"f90-607": {
+"level": "check",
+"title": "Pink name banner",
+"imp": "Medium",
+"eff": "plus",
+"look": "The banner with his name and position. The rare version is pink. The regular one is orange.",
+"yours": "Orange, so this looks like the regular card.",
+"yes": "A benefit. Few copies are known, so error collectors look for it, but there is no steady price.",
+"no": "No change. Regular value.",
+"text": "The banner with his name and position. The rare version is pink. The regular one is orange. Orange, so this looks like the regular card.",
+"compare": "1990 Fleer Tracy Jones 607 pink banner"
+},
+"f90-660": {
+"level": "check",
+"title": "Checklist print size",
+"imp": "Low",
+"eff": "plus",
+"look": "Two things. On the front, the word CHECKLIST comes in small or large type. On the back of a large-type card, see if the banner is missing a wedge-shaped piece.",
+"yours": "The type looks like the large version, but I can't be sure without a second copy beside it.",
+"yes": "A small benefit. Small type is the listed error, and large type with the missing wedge is said to be hard to find. Most still sell for very little.",
+"no": "No change. Regular value.",
+"text": "Two things. On the front, the word CHECKLIST comes in small or large type. On the back of a large-type card, see if the banner is missing a wedge-shaped piece. The type looks like the large version, but I can't be sure without a second copy beside it.",
+"compare": "1990 Fleer checklist 660 small print variation"
+},
+"f90-623": {
+"level": "check",
+"title": "Card number outside the circle",
+"imp": "Low",
+"eff": "plus",
+"look": "The 623 in the white circle on the back. On the variation, the number runs past the edge of the circle.",
+"yours": "The 3 sits very close to the right edge but looks inside it, so this looks like the regular card.",
+"yes": "A small benefit. Collectors list it as a variation, but it is still a low-priced card.",
+"no": "No change. Regular value.",
+"text": "The 623 in the white circle on the back. On the variation, the number runs past the edge of the circle. The 3 sits very close to the right edge but looks inside it, so this looks like the regular card.",
+"compare": "1990 Fleer Dale Murphy 623 number outside circle"
+},
+"t87-499": {
+"level": "check",
+"title": "Black line by the shoulder",
+"imp": "Low",
+"eff": "plus",
+"look": "A thin black line by his shoulder on the front. Tilt the card under a bright light. Printed ink stays flat and dark. A scratch catches the light.",
+"yours": "There is a thin black line just above his shoulder, so it may be the early version.",
+"yes": "A small benefit if the line is printed. Error collectors list it, but the main checklists do not, and I found no sales that show a higher price.",
+"no": "If the line is a scratch, that is a negative, because it is damage. If there is no line, it is the regular card.",
+"text": "A thin black line by his shoulder on the front. Tilt the card under a bright light. Printed ink stays flat and dark. A scratch catches the light. There is a thin black line just above his shoulder, so it may be the early version.",
+"compare": "1987 Topps Bruce Ruffin 499 black line"
+},
+"f90-617": {
+"level": "check",
+"title": "Doubled bat handle",
+"imp": "Low",
+"eff": "plus",
+"look": "The bat handle in front of his shoulder. On the flawed copies it looks doubled, like a ghost image.",
+"yours": "The bat looks normal, so this looks like the regular card.",
+"yes": "A very small benefit. It is a print flaw, not an official version, so only error collectors would care.",
+"no": "No change. Regular value.",
+"text": "The bat handle in front of his shoulder. On the flawed copies it looks doubled, like a ghost image. The bat looks normal, so this looks like the regular card.",
+"compare": "1990 Fleer Alan Trammell 617 doubled bat error"
+},
+"f90-6": {
+"level": "check",
+"title": "Card number not filled in",
+"imp": "Low",
+"eff": "plus",
+"look": "The 6 in the white circle on the back. On the flawed copies, part of the number is missing ink.",
+"yours": "The 6 looks solid, so this looks like the regular card.",
+"yes": "A very small benefit. It is a minor print flaw that error collectors list.",
+"no": "No change, unless the ink was rubbed off. That is wear, and wear is a negative.",
+"text": "The 6 in the white circle on the back. On the flawed copies, part of the number is missing ink. The 6 looks solid, so this looks like the regular card.",
+"compare": "1990 Fleer Dennis Eckersley 6 number error"
+},
+"f90-15": {
+"level": "check",
+"title": "Spot on his pants",
+"imp": "Low",
+"eff": "even",
+"look": "A small dark spot on his white pants, just below the belt on the left. Early cards have it. On later cards it was airbrushed out.",
+"yours": "The dark spot is there, so this looks like the version with the spot.",
+"yes": "No real change. The spot version is the common one: a big card marketplace had 220 with the spot and 25 without, both starting under $1.",
+"no": "A copy with no spot is harder to find, but it still sells for about the same.",
+"text": "A small dark spot on his white pants, just below the belt on the left. Early cards have it. On later cards it was airbrushed out. The dark spot is there, so this looks like the version with the spot.",
+"compare": "1990 Fleer Mark McGwire 15 no spot"
+},
+"f90-175": {
+"level": "note",
+"err": 1,
+"title": "Error card: stripes through the \"Did You Know\" box",
+"text": "Your back has the white and pink stripes running straight through the \"Did You Know\" box. That is the listed error version (#175A). On the corrected card the stripes stop before the box. It is a small benefit: a nice one to have, but it still sells as a low-priced card.",
+"compare": "1990 Fleer Mike Devereaux 175 error stripes"
+},
+"f90-162": {
+"level": "note",
+"err": 1,
+"title": "Error card: stray mark over his first name",
+"text": "Your front has a small mark over the \"m\" in Carmelo. That is the listed error version (#162A). The mark was removed on later copies. It is a small benefit: a nice one to have, but it still sells as a low-priced card.",
+"compare": "1990 Fleer Carmelo Martinez 162 accent mark"
+},
+"f90-141": {
+"level": "note",
+"title": "Angels halo color, nothing to check",
+"text": "The halo on the California Angels logo comes in yellow or white in 1990 Fleer, but it depends on the player: half of the 24 Angels cards were made with each color. It is not a rarer version of this card, so it does not raise or lower the value. Yours shows the yellow halo.",
+"compare": ""
+},
+"f90-148": {
+"level": "note",
+"title": "Angels halo color, nothing to check",
+"text": "The halo on the California Angels logo comes in yellow or white in 1990 Fleer, but it depends on the player: half of the 24 Angels cards were made with each color. It is not a rarer version of this card, so it does not raise or lower the value.",
+"compare": ""
+},
+"f90-136": {
+"level": "note",
+"title": "Angels halo color, nothing to check",
+"text": "The halo on the California Angels logo comes in yellow or white in 1990 Fleer, but it depends on the player: half of the 24 Angels cards were made with each color. It is not a rarer version of this card, so it does not raise or lower the value.",
+"compare": ""
+}
+};
+CARDS.forEach((c) => { const r = CHECKS[c.id]; if (!r) return; c.relook = r; if (r.err && !c.tags.includes("Error card (UER)")) c.tags = [...c.tags, "Error card (UER)"]; });
+
+;
 /* city */
 // City with every team name. Data keeps the short name (c.team); show teams with cityTeam(), and text passes through cityText().
 // Uses the city for that year. The Athletics have used no city name since 2025, so only 2024 and earlier say Oakland.
@@ -8988,8 +9148,9 @@ window.PIC = (() => {
   function pump() {
     clearTimeout(holdT);
     const wait = holdUntil - Date.now(); if (wait > 0) { holdT = setTimeout(pump, wait + 50); return; }
-    while (active < MAX && queue.length) {
+    while (queue.length && active < MAX + 2) {
       let b = 0; for (let i = 1; i < queue.length; i++) if (queue[i].prio > queue[b].prio || (queue[i].prio === queue[b].prio && queue[i].n > queue[b].n && queue[i].late)) b = i;
+      if (active >= MAX && queue[b].prio < 8) break; // two extra lines are kept for the card that is open
       const j = queue.splice(b, 1)[0];
       if (j.wanted && !j.wanted()) { files.delete(j.url); j.no(new Error("not needed")); continue; }
       active++; run(j).then(j.ok, j.no).finally(() => { active--; pump(); });
@@ -8999,9 +9160,9 @@ window.PIC = (() => {
     await cacheReady;
     if (store && j.keep) { try { const r = await store.match(j.url); if (r) { const b = await r.blob(); if (b.size === j.size) return b; store.delete(j.url); } } catch (e) {} }
     let err;
-    for (let a = 0; a < 5; a++) {
+    for (let a = 0; a < (j.tries || 5); a++) {
       const wait = holdUntil - Date.now(); if (wait > 0) await sleep(wait + Math.random() * 400);
-      const ac = new AbortController(), to = setTimeout(() => ac.abort(), 45000);
+      const ac = new AbortController(), to = setTimeout(() => ac.abort(), j.tries ? 25000 : 45000);
       try {
         const r = await fetch(j.url + (a > 1 ? (j.url.includes("?") ? "&" : "?") + "r=" + a : ""), { signal: ac.signal, credentials: "same-origin" });
         if (r.status === 429 || r.status === 503) {
@@ -9012,9 +9173,9 @@ window.PIC = (() => {
         const b = await r.blob(); if (j.size ? b.size !== j.size : b.size < 500) throw new Error("incomplete");
         say(""); if (store && j.keep) store.put(j.url, new Response(b)).catch(() => {});
         return b;
-      } catch (e) { err = e; if (a < 4 && e.message !== "busy") await sleep(500 * 2 ** a + Math.random() * 300); } finally { clearTimeout(to); }
+      } catch (e) { err = e; if (a < (j.tries || 5) - 1 && e.message !== "busy") await sleep(500 * 2 ** a + Math.random() * 300); } finally { clearTimeout(to); }
     }
-    say("Some pictures did not load."); throw err;
+    if (!j.tries) say("Some pictures did not load."); throw err;
   }
   let seq = 0;
   function get(url, o) {
@@ -9047,15 +9208,26 @@ window.PIC = (() => {
   function bigURL(k, side, prio) {
     const id = k + "-" + side, url = `img/z/${id}.jpg?v=16`; let p = bigs.get(id);
     if (p) { bigs.delete(id); bigs.set(id, p); get(url, { prio }).catch(() => {}); return p; }
-    p = get(url, { prio, wanted: null }).then((b) => { const u = URL.createObjectURL(b); p.url = u; return u; }); p.catch(() => bigs.delete(id)); bigs.set(id, p);
+    p = get(url, { prio, tries: 2, wanted: null }).then((b) => { const u = URL.createObjectURL(b); p.url = u; return u; }); p.catch(() => bigs.delete(id)); bigs.set(id, p);
     for (const [i, q] of bigs) { if (bigs.size <= 12) break; if (!q.url || document.querySelector(`img[src="${q.url}"]`)) continue; URL.revokeObjectURL(q.url); bigs.delete(i); files.delete(`img/z/${i}.jpg?v=16`); }
     return p;
   }
   async function big(el, k, side) {
     const id = k + "-" + side; el.dataset.f = id;
-    try { const u = await bigURL(k, side, side === "front" ? 9 : 8); if (el.dataset.f !== id) return; const im = new Image(); im.src = u; try { await im.decode(); } catch (e) {} if (el.dataset.f === id) { delete el.dataset.wait; delete el.dataset.f; delete el.dataset.pic; el.src = u; } }
-    catch (e) { if (el.dataset.f === id && el.isConnected) { el.dataset.bad = ""; failed.add(el); } }
+    try { const u = await bigURL(k, side, side === "front" ? 9 : 8); if (el.dataset.f !== id) return; const im = new Image(); im.src = u; try { await Promise.race([im.decode(), sleep(2500)]); } catch (e) {} if (el.dataset.f === id) { delete el.dataset.wait; delete el.dataset.f; delete el.dataset.pic; delete el.dataset.bad; el.src = u; } }
+    catch (e) { if (el.dataset.f === id && el.isConnected) direct(el, id, 0); }
   }
+  // second way in: let the browser load the file itself, and keep trying for as long as the card is open
+  function direct(el, id, n) {
+    const im = new Image(), live = () => el.isConnected && el.dataset.f === id; let over = false;
+    const end = (ok) => { if (over) return; over = true; clearTimeout(to); if (!live()) return;
+      if (ok) { failed.delete(el); delete el.dataset.wait; delete el.dataset.f; delete el.dataset.pic; delete el.dataset.bad; el.src = im.src; return; }
+      el.dataset.bad = ""; failed.add(el); setTimeout(() => { if (live() && failed.has(el)) { failed.delete(el); direct(el, id, n + 1); } }, Math.min(60000, 4000 * 2 ** n)); };
+    const to = setTimeout(() => end(false), 40000);
+    im.onload = () => end(im.naturalWidth > 10); im.onerror = () => end(false); im.src = `img/z/${id}.jpg?v=16${n ? "&t=" + n : ""}`;
+  }
+  // flipping or tapping a card whose picture is missing asks for it again right away
+  function again(box) { box.querySelectorAll("img[data-bad]").forEach((el) => { if (!failed.has(el)) return; failed.delete(el); delete el.dataset.bad; const i = el.dataset.f.lastIndexOf("-"); big(el, el.dataset.f.slice(0, i), el.dataset.f.slice(i + 1)); }); }
   const full = (c, side) => { const t = side === "front" ? best(key(c)) : ""; return `src="${t || BLANK}" data-big="${key(c)}|${side}" ${t ? "" : 'data-wait=""'}`; };
   function show(img, c, side) { const k = key(c), d = bigs.get(k + "-" + side); if (d && d.url) { delete img.dataset.f; delete img.dataset.wait; img.src = d.url; return; } const t = side === "front" ? best(k) : ""; img.src = t || BLANK; if (!t) img.dataset.wait = ""; big(img, k, side); }
   function retryAll() { for (const el of [...failed]) { failed.delete(el); if (!el.isConnected) continue; delete el.dataset.bad; if (el.dataset.f) { const i = el.dataset.f.lastIndexOf("-"); big(el, el.dataset.f.slice(0, i), el.dataset.f.slice(i + 1)); } else near(el); } }
@@ -9068,7 +9240,7 @@ window.PIC = (() => {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); near(e.target); } }), { rootMargin: "500px 0px" });
   const scan = (n) => { if (n.nodeType !== 1) return; const L = n.matches("img") ? [n] : n.querySelectorAll("img[data-pic],img[data-big]"); L.forEach((el) => { if (el.dataset.big) { const [k, s] = el.dataset.big.split("|"); delete el.dataset.big; big(el, k, s); } else if (el.dataset.pic) io.observe(el); }); };
   new MutationObserver((ms) => ms.forEach((m) => { m.addedNodes.forEach(scan); m.removedNodes.forEach((n) => { if (n.nodeType === 1 && n.querySelectorAll) (n.matches("img") ? [n] : n.querySelectorAll("img[data-pic]")).forEach((el) => io.unobserve(el)); }); })).observe(document.documentElement, { childList: true, subtree: true });
-  return { has: (c, lv) => !!byKey[lv][key(c)], thumb, full, show, state: () => ({ active, queued: queue.length, failed: failed.size }) };
+  return { again, has: (c, lv) => !!byKey[lv][key(c)], thumb, full, show, state: () => ({ active, queued: queue.length, failed: failed.size }) };
 })();
 
 ;
@@ -9214,9 +9386,13 @@ window.PIC = (() => {
   const allMarks = (c, cls = "") => [...MARKS.filter((m) => m[1](c)).map((m) => [mark(m[0], m[2](c), cls), m[2](c)]), ...(c.debutStamp ? [[stamp("rd", c.set, cls), "Rookie Debut"]] : c.rookie ? [[stamp("rc", c.set, cls), "Rookie Card"]] : []), ...matchStamps(c, cls)];
   // On the photo: serial number top left, ER top right. The card type emblem and every other stamp sit beside the price.
   const priceStamps = (c) => `<span class="pst">${allMarks(c).map((x) => x[0]).join("")}${typeStamp(c)}</span>`;
+  // How much a check matters, and what the answer does to the value
+  const IMPACT = { plus: ["Benefit", "A match raises the value"], even: ["No real change", "A match does not change the value"], minus: ["Net negative", "A match lowers the value"] };
+  const impChips = (r) => r.imp ? `<div class="ck-chips"><span class="ck-chip imp-${r.imp.toLowerCase()}">${r.imp} importance</span><span class="ck-chip eff-${r.eff}">${r.eff === "plus" ? "▲ " : r.eff === "minus" ? "▼ " : "= "}If it matches: ${IMPACT[r.eff][0]}</span></div>` : "";
+  const checkGuide = (r, chips = true) => r.imp ? `${chips ? impChips(r) : ""}<dl class="ck-guide"><dt>What to look for</dt><dd>${esc(r.look)}</dd><dt>What your photo shows</dt><dd>${esc(r.yours)}</dd><dt>If it matches</dt><dd>${esc(r.yes)}${r.src ? ` <a href="${r.src}" target="_blank" rel="noopener">See the price list</a>` : ""}</dd><dt>If it doesn't</dt><dd>${esc(r.no)}</dd></dl>` : `<p>${esc(r.text)}</p>`;
   // Not confirmed yet: a magnifying glass goes on the photo until it is marked checked
   const needsLook = (c) => isLook(c) && CHECK[c.id] !== "checked";
-  const lookStamp = (c, cls = "") => `<span class="rstamp lk ${cls}" ${tipA("Needs a look", c.relook.title + ". Not confirmed yet, so check it in hand")}></span>`;
+  const lookStamp = (c, cls = "") => `<span class="rstamp lk ${cls}" ${tipA("Needs a look", c.relook.title + (c.relook.imp ? `. Importance: ${c.relook.imp}. ${IMPACT[c.relook.eff][1]}` : ". Not confirmed yet, so check it in hand"))}></span>`;
   const erStamp = (cls = "") => `<span class="rstamp er ${cls}" ${tipA("Error card", "Confirmed printing error")}></span>`;
 
   // What makes this version special: a short name for the tile, the full wording for the card page, and a little logo
@@ -9617,7 +9793,7 @@ window.PIC = (() => {
           </div>
         </div>
         <div>
-          ${isLook(c) ? `<div class="callout"><h3>Needs a look: ${esc(c.relook.title)}</h3><p>${esc(c.relook.text)}</p>${checkButtons(c)}</div>` : c.relook ? `<div class="callout ${isErr(c) ? "err" : "ok"}"><h3>${isErr(c) ? "Confirmed error card" : "Version confirmed"}: ${esc(c.relook.title.replace(/^Error card:\s*/i, ""))}</h3><p>${esc(c.relook.text)}</p></div>` : `<div class="callout ok"><h3>Edition confirmed</h3><p>${c.confirm ? esc(c.confirm) : esc(c.parallel) + " card. This card number has no known short-print or error versions to check."}</p></div>`}
+          ${isLook(c) ? `<div class="callout"><h3>Needs a look: ${esc(c.relook.title)}</h3>${checkGuide(c.relook)}${checkButtons(c)}</div>` : c.relook ? `<div class="callout ${isErr(c) ? "err" : "ok"}"><h3>${isErr(c) ? "Confirmed error card" : "Version confirmed"}: ${esc(c.relook.title.replace(/^Error card:\s*/i, ""))}</h3><p>${esc(c.relook.text)}</p></div>` : `<div class="callout ok"><h3>Edition confirmed</h3><p>${c.confirm ? esc(c.confirm) : esc(c.parallel) + " card. This card number has no known short-print or error versions to check."}</p></div>`}
           <div class="section"><h2>Card facts</h2>${specBlock(c)}
             <div class="facts">
               <div class="fact where${c.holder ? " held" : ""}"><div class="k">Where to find it</div><div class="v">${c.holder ? esc(holderOf(c).long.replace(/^a /, "")) : esc(binderLabel(c))}</div></div>
@@ -9653,7 +9829,7 @@ window.PIC = (() => {
               <a href="https://www.facebook.com/marketplace/search/?query=${q}" target="_blank" rel="noopener">Facebook <span>↗</span></a>
               <a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Google <span>↗</span></a>
             </div>
-            ${c.relook ? `<p class="explain">To compare with the rare version, search eBay for "${esc(c.relook.compare || (c.product + " " + c.player + " " + (/Trout/.test(c.player) ? "All-Star SSP" : isVint ? "variation" : "Image Variation")))}".</p>` : ""}
+            ${c.relook && c.relook.compare !== "" ? `<p class="explain">To compare with the rare version, search eBay for "${esc(c.relook.compare || (c.product + " " + c.player + " " + (/Trout/.test(c.player) ? "All-Star SSP" : isVint ? "variation" : "Image Variation")))}".</p>` : ""}
           </div>
         </div>
       </div>`;
@@ -9662,7 +9838,7 @@ window.PIC = (() => {
     panel.scrollTop = 0;
     const flip = $("#flip");
     const doFlip = () => {
-      flip.classList.toggle("back");
+      flip.classList.toggle("back"); PIC.again(flip.closest("dialog") || flip.parentElement);
       flip.classList.remove("bump"); void flip.offsetWidth; flip.classList.add("bump");
     };
     const wrap = flip.parentElement;
@@ -9995,7 +10171,7 @@ window.PIC = (() => {
     const have = new Map(F.filter((c) => /^\d+$/.test(c.num)).map((c) => [+c.num, c]));
     const stk = F.filter((c) => c.insert === "Action Series Team Stickers");
     const pod = [["621","George Brett","'80"],["622","Fernando Valenzuela","'81"],["623","Dale Murphy","'82"],["624","Cal Ripken Jr.","'83"],["625","Ryne Sandberg","'84"],["626","Don Mattingly","'85"],["627","Roger Clemens","'86"],["628","George Bell","'87"],["629","Jose Canseco","'88"],["630","Will Clark","'89"]];
-    const ERR = [["6","Dennis Eckersley","Part of the card number not filled in on the back"],["15","Mark McGwire","Blotch on the pants (front)"],["162","Carmelo Martinez","Accent mark over the name"],["175","Mike Devereaux","Back stripes run through \"Did You Know\""],["324","Jim Gantner","Bullet/period next to the position"],["353","Dave Martinez","Yellow \"90\" in the Fleer logo (cello boxes only)"],["474","Jose Lind","Pink banner instead of yellow"],["607","Tracy Jones","Banner color variation"],["617","Alan Trammell","Doubled bat handle"],["621","George Brett '80","\"10 .390 seasons\" on the back"],["623","Dale Murphy '82","Card number outside the circle"],["624","Cal Ripken Jr. '83","Spelled \"Ripkin\""],["629","Jose Canseco '88","'83 vs. '73 Reggie MVP year (corrected only on Canadian)"],["630","Will Clark '89","\"32 total bases\" vs. 321"],["653","DeShields / Grimsley","Bottom half of the front blank"],["660","Checklist","Small vs. large \"Checklist\" type"],["Angels","All 24 California Angels cards","Yellow vs. white halo on the logo"]];
+    const ERR = [["6","Dennis Eckersley","Part of the card number not filled in on the back"],["15","Mark McGwire","Spot on the pants (the common version) or no spot (harder to find, about the same price)"],["162","Carmelo Martinez","Accent mark over the name"],["175","Mike Devereaux","Back stripes run through \"Did You Know\""],["324","Jim Gantner","Bullet/period next to the position"],["353","Dave Martinez","Yellow \"90\" in the Fleer logo (cello boxes only)"],["474","Jose Lind","Pink banner instead of yellow"],["607","Tracy Jones","Pink banner instead of orange"],["617","Alan Trammell","Doubled bat handle"],["621","George Brett '80","\"10 .390 seasons\" on the back"],["623","Dale Murphy '82","Card number outside the circle"],["624","Cal Ripken Jr. '83","Spelled \"Ripkin\""],["629","Jose Canseco '88","'83 vs. '73 Reggie MVP year (corrected only on Canadian)"],["630","Will Clark '89","\"32 total bases\" vs. 321"],["653","DeShields / Grimsley","Bottom half of the front blank"],["660","Checklist","Small vs. large \"Checklist\" type"],["Angels","All 24 California Angels cards","Yellow or white halo, set by player. Not a rarer version"]];
     const ownsErr = (n) => n === "Angels" ? F.some((c) => c.team === "Angels") : have.has(+n);
     return `<div class="section f90" style="margin-top:var(--space-6)">
         <h2>${s.name}</h2>
@@ -10017,7 +10193,7 @@ window.PIC = (() => {
           <div class="ladder">${pod.map(([n, p, y]) => { const c = have.get(+n); return `<div class="rung ${c ? "have" : ""}"${c ? ` data-card="${c.id}" style="cursor:pointer"` : ""}><span class="sw" style="background:#f2c200"></span><span>#${n} ${p} ${y}</span><span class="run"></span><span class="have-tag">${c ? "OWNED" : ""}</span></div>`; }).join("")}</div>
         </div>
         <div class="section"><h2>Errors and variations to check</h2>
-          <p class="explain" style="margin:0 0 var(--space-3)">Highlighted rows are numbers you own. Those cards are also on the Needs a Look tab.</p>
+          <p class="explain" style="margin:0 0 var(--space-3)">Highlighted rows are numbers you own, not proof that yours is the error version. Cards still to check are on the Needs a Look tab, which says what each one is worth to you.</p>
           <div class="ladder">${ERR.map(([n, p, d]) => `<div class="rung ${ownsErr(n) ? "have" : ""}"><span class="sw" style="background:${ownsErr(n) ? "var(--warn)" : "#d9dce1"}"></span><span><b>${n === "Angels" ? "" : "#" + n + " "}${esc(p)}</b><br><small class="muted">${esc(d)}</small></span><span class="run"></span><span class="have-tag">${ownsErr(n) ? "YOU OWN" : ""}</span></div>`).join("")}</div>
           <div class="var" style="margin-top:var(--space-3)"><b>Canadian parallel</b>The front is identical. The bottom line of the back says "FLEER LTD./LTEE PTD. IN CANADA" instead of "PRINTED IN U.S.A." These cards are scarcer. You checked your backs in person and none of yours are Canadian.</div>
         </div>
@@ -10297,7 +10473,8 @@ window.PIC = (() => {
     const summary = () => { const g = (v) => all.filter((c) => CHECK[c.id] === v).map((c) => `${label(c)} (${c.product})`); const a = g("checked"), b = g("still"); return (a.length ? "Checked: " + a.join("; ") : "") + (a.length && b.length ? "\n" : "") + (b.length ? "Still needs a check: " + b.join("; ") : ""); };
     // cards that share the same check are grouped into one row
     const groups = []; const byTitle = {};
-    all.forEach((c) => { const k = c.relook.title; if (!byTitle[k]) { byTitle[k] = { title: k, text: c.relook.text, cards: [] }; groups.push(byTitle[k]); } byTitle[k].cards.push(c); });
+    all.forEach((c) => { const k = c.relook.title; if (!byTitle[k]) { byTitle[k] = { title: k, text: c.relook.text, r: c.relook, cards: [] }; groups.push(byTitle[k]); } byTitle[k].cards.push(c); });
+    const RANK = { High: 0, Medium: 1, Low: 2 }; groups.sort((a, b) => (RANK[a.r.imp] ?? 3) - (RANK[b.r.imp] ?? 3) || (a.r.eff === "even") - (b.r.eff === "even"));
     const row = (g) => {
       const cs = g.cards.filter(pass); if (!cs.length) return "";
       const one = g.cards.length === 1, c0 = cs[0];
@@ -10308,11 +10485,11 @@ window.PIC = (() => {
       return `<div class="rl rl2${st ? " st-" + st : ""}">${one ? `<button type="button" class="rl-open" data-card="${c0.id}" aria-label="Open ${esc(c0.player)}"><img ${PIC.thumb(c0)} alt=""></button>` : ""}<div${one ? "" : ' class="rl-wide"'}>
         <div class="rl-head">${one ? `<button type="button" class="rl-title" data-card="${c0.id}"><b>${esc(label(c0))}</b> <span class="muted">· ${esc(c0.product)}</span></button>` : `<b>${esc(g.title)}</b> <span class="muted">· ${cs.length} cards</span>`}${st ? ` <span class="st-tag ${st}">${CHECK_LABEL[st]}</span>` : ""}</div>
         ${one ? `<div class="rl-what">${esc(g.title)}</div>` : thumbs + `<div class="rl-what">${cs.map((c) => esc(label(c))).join(" · ")}</div>`}
-        <details class="rl-more"><summary>What to look for</summary><p>${esc(g.text)}</p></details>${btns}</div></div>`;
+        ${impChips(g.r)}<details class="rl-more"><summary>What to look for and what it means</summary>${checkGuide(g.r, false)}</details>${btns}</div></div>`;
     };
     const rows = groups.map(row).join("");
     app.innerHTML = `<section class="view">
-      <div class="head"><div><h1>Needs a Look</h1><p>${all.length} card${all.length === 1 ? "" : "s"} to check in hand for a rarer version or print flaw. Mark each one when you've looked.</p></div></div>
+      <div class="head"><div><h1>Needs a Look</h1><p>${all.length} card${all.length === 1 ? "" : "s"} to check in hand for a rarer version or print flaw. Mark each one when you've looked.</p><p class="explain">The most important checks come first. Finding the rarer version only adds value. If it turns out to be the regular card, the value stays where it is. Scratches, stains and creases are what bring a card down.</p></div></div>
       <div class="row rlbar" role="group" aria-label="Show">${[["all", "All", all.length], ["open", "Not reviewed", all.length - nC - nS], ["still", "Still needs a check", nS], ["checked", "Checked", nC]].map(([k, l, n]) => `<button type="button" class="chip" data-rlf="${k}" aria-pressed="${rf === k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${nErr ? `<p class="explain rl-errnote">Confirmed error cards (${nErr}) aren't listed here since there's nothing to check. <button type="button" class="linkbtn" data-goerr>See them with the Error cards filter</button>.</p>` : ""}
       ${nC + nS ? `<details class="section rlsave"><summary>Make your checks permanent</summary><p class="explain">Your checks show right away but reset if the page reloads. Copy this list and send it to me, and I'll save it into the site for good.</p><textarea readonly rows="4">${esc(summary())}</textarea></details>` : ""}
