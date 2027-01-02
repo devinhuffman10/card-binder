@@ -628,6 +628,11 @@ button.fact { border: 0; font: inherit; color: inherit; text-align: left; cursor
 @media (max-width: 900px) { .funs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .funs { grid-template-columns: 1fr; } .setfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .setdd > summary { padding: 12px var(--space-4); gap: var(--space-3); } .sd-p { width: 76px; } .setbody { padding: 0 var(--space-4) var(--space-4); } .setbody .two { grid-template-columns: minmax(0, 1fr); } .setbody .extra .section { padding: var(--space-3); } }
 
+/* Collection: graded price under the ungraded price */
+.tile-graded { margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.35; color: var(--muted); }
+.tile-graded b { font-weight: 700; color: var(--text); } .tile-graded b.pv-high { color: #148a4b; } [data-theme="dark"] .tile-graded b.pv-high { color: #57d992; }
+.tile-graded.none { font-size: 12px; }
+
 /* ===== Card finishes: a glint that matches how each card is printed =====
    Every card gets one <i class="gl"> layer. The finish class (gl-xfractor, gl-plaid, ...)
    sets the artwork; a light band (the mask) sweeps across it like a lamp moving over the card.

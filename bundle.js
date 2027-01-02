@@ -9424,6 +9424,13 @@ window.PIC = (() => {
   const PSA_FEES = { value: [39.99, "PSA Value", "no membership needed"], bulk: [31.99, "PSA Bulk", "Collectors Club members, 15 cards or more"] };
   const PSA_CHECKED = "2027-01-01";
   const gradeKey = (c) => [c.set, c.num === "Unnumbered" ? c.player : c.num, c.parallel, c.insert || ""].join("|");
+  // one graded price per card for the Collection tab: PSA 10 when there is one, otherwise the highest grade sold (PSA first, then most sales)
+  const topGrade = (c) => { const g = GRADED[gradeKey(c)]; return g && g.slice().sort((a, b) => (+b[1]) - (+a[1]) || (b[0] === "PSA") - (a[0] === "PSA") || b[2] - a[2])[0]; };
+  const gradedLine = (c) => {
+    const r = topGrade(c);
+    if (!r) return `<div class="tile-graded none">If graded: ${GRADED_NA[gradeKey(c)] ? "not checked yet" : "no recent sales"}</div>`;
+    return `<div class="tile-graded">If ${r[0]} ${r[1]}: <b${r[3] > HIGH_VALUE ? ' class="pv-high"' : ""}>$${r[3].toFixed(2)}</b></div>`;
+  };
   const gradeOf = (c, fee) => {
     const g = GRADED[gradeKey(c)], psa = (n) => g && g.find((r) => r[0] === "PSA" && r[1] === n);
     const ten = psa("10"), raw = mid(c); if (!ten || raw == null) return null;
@@ -9602,7 +9609,7 @@ window.PIC = (() => {
       <div class="tile-body">
         <div class="tile-num"><span>#${esc(c.num)}</span><span class="rar" style="--rc:${RC[c.rarity]}">${c.rarity}</span></div>
         <div class="tile-name">${nameTag(c)}</div>
-        <div class="tile-meta">${esc(cityOf(c))}</div><div class="tile-price"><span class="pr">${priceHTML(c)}</span>${priceStamps(c)}</div>
+        <div class="tile-meta">${esc(cityOf(c))}</div><div class="tile-price"><span class="pr">${priceHTML(c)}</span>${priceStamps(c)}</div>${gradedLine(c)}
       </div></button>`;
   }
   function imgKey(c) { return c.img || c.player.split(" ").slice(-1)[0].toLowerCase(); }
@@ -9717,11 +9724,14 @@ window.PIC = (() => {
       .replace(/^\s*match(?:es|ed|ing)?(?=\s|$)/, (m) => { if (!hit) want.c = want.j = hit = true; return " "; });
     return hit ? { q: rest.replace(/\b(cards?|and)\b/g, " ").replace(/\s+/g, " ").trim(), want } : { q, want: null };
   }
+  const hays = new Map();
+  const hayOf = (c) => { if (!hays.has(c.id)) hays.set(c.id, (c.player + " " + cityOf(c) + " " + c.num + " " + c.pos + " " + c.product + " " + c.tags.join(" ") + (isStar(c) ? " all-star all star" : "") + (c.hof ? " hall of famer hof" : "")).toLowerCase()); return hays.get(c.id); };
   function filtered() {
     const { q, want } = readMatch(state.q.trim().toLowerCase());
+    const eds = q ? edMatches(q) : [];
     return CARDS.filter((c) => {
       if (want && !((want.c && matchOf(c).c) || (want.j && matchOf(c).j))) return false;
-      if (q && !hits((c.player + " " + cityOf(c) + " " + c.num + " " + c.pos + " " + c.product + " " + c.tags.join(" ") + (isStar(c) ? " all-star all star" : "") + (c.hof ? " hall of famer hof" : "")).toLowerCase(), q) && !edMatches(q).some((e) => cardHas(c, e))) return false;
+      if (q && !hits(hayOf(c), q) && !eds.some((e) => cardHas(c, e))) return false;
       if (state.eds.size && ![...state.eds].some((k) => cardHas(c, k))) return false;
       if (state.team !== "all" && c.team !== state.team) return false;
       if (state.rarity !== "all" && c.rarity !== state.rarity) return false;
@@ -10089,6 +10099,7 @@ window.PIC = (() => {
   function renderStats() {
     const total = CARDS.reduce((s, c) => s + (mid(c) || 0), 0), nSold = CARDS.filter(soldOf).length;
     const count = (f) => CARDS.filter(f).length;
+    const byFin = {}; CARDS.forEach((c) => (byFin[finishOf(c)] = byFin[finishOf(c)] || []).push(c));
     const byTeam = Object.entries(CARDS.reduce((m, c) => { const t = cityTeam(c.team); m[t] = (m[t] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
     const byPos = Object.entries(CARDS.reduce((m, c) => ((m[c.pos] = (m[c.pos] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1]);
     const top = [...CARDS].sort(SORTS["price-desc"]).slice(0, 3);
@@ -10110,7 +10121,7 @@ window.PIC = (() => {
           <p class="explain">Rarity is based on how hard the card is to pull, not on the player, so a Mythic of a role player still beats a Common of a superstar.</p></div>
         <div class="section glprev"><h2>Card finishes</h2>
           <p class="explain">Every finish and insert has its own animation, based on what's printed on the card. Hover or tap one to see it. Each sample is one of your own cards.</p>
-          <div class="glrow">${Object.entries(FINISHES).filter(([k]) => CARDS.some((c) => finishOf(c) === k)).map(([k, [n, a]]) => { const own = CARDS.filter((c) => finishOf(c) === k && !c.land), ct = CARDS.filter((c) => finishOf(c) === k).length, ex = own.find((c) => PIC.has(c, "d")) || (own.length ? own : CARDS.filter((c) => finishOf(c) === k)).sort((x, y) => rIdx(y.rarity) - rIdx(x.rarity))[0]; return `<button type="button" class="gldemo ${ex ? glCls(ex) : "gl-" + k}" title="${esc(a)}" aria-label="Preview ${esc(n)} finish"><span class="face"><img ${ex ? PIC.thumb(ex, "d") : ""} alt="">${GL}</span><b>${esc(n)}</b><span class="n">${esc(a)}</span><span class="n">${ct} card${ct === 1 ? "" : "s"}</span></button>`; }).join("")}</div></div>
+          <div class="glrow">${Object.entries(FINISHES).filter(([k]) => byFin[k]).map(([k, [n, a]]) => { const all = byFin[k], own = all.filter((c) => !c.land), ct = all.length, ex = own.find((c) => PIC.has(c, "d")) || (own.length ? own : all).slice().sort((x, y) => rIdx(y.rarity) - rIdx(x.rarity))[0]; return `<button type="button" class="gldemo ${ex ? glCls(ex) : "gl-" + k}" title="${esc(a)}" aria-label="Preview ${esc(n)} finish"><span class="face"><img ${ex ? PIC.thumb(ex, "d") : ""} alt="">${GL}</span><b>${esc(n)}</b><span class="n">${esc(a)}</span><span class="n">${ct} card${ct === 1 ? "" : "s"}</span></button>`; }).join("")}</div></div>
         <div class="section"><h2>By team</h2>${bars(byTeam, "var(--accent)")}</div>
         <div class="section"><h2>By position</h2>${bars(byPos, "var(--ink)")}</div>
         <div class="section"><h2>Most valuable</h2>${top.map((c) => `<button class="lk" data-card="${c.id}" style="width:100%;text-align:left;border:0;background:none;cursor:pointer"><b>${esc(c.player)} · ${c.num}</b><span>${esc(c.parallel)} · ${priceHTML(c)}</span></button>`).join("")}</div>
