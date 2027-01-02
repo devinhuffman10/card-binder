@@ -1892,7 +1892,7 @@ CARDS.push({"id": "her26-144", "img": "her26-144", "set": "her26", "num": "144",
 ;
 /* data-od21 */
 // ===== 2021 Topps Opening Day =====
-const SET_OD21 = {"key": "2021-topps-opening-day", "name": "2021 Topps Opening Day", "short": "Opening Day", "brand": "Topps", "year": 2021, "sport": "Baseball", "release": "March 2021", "baseSize": 220, "prefix": "#", "cmp": "CMP044312", "copyright": "© 2021 The Topps Company, Inc."};
+const SET_OD21 = {"key": "2021-topps-opening-day", "name": "2021 Topps Opening Day", "short": "Opening Day", "brand": "Topps", "year": 2021, "sport": "Baseball", "release": "Mar 19, 2021", "baseSize": 220, "prefix": "#", "cmp": "CMP044312", "copyright": "© 2021 The Topps Company, Inc."};
 CARDS.push(...[
 {"id": "od21-17", "img": "od21-17", "set": "od21", "num": "17", "player": "Blake Snell", "team": "Rays", "abbr": "TB", "pos": "Pitcher", "added": "2026-12-30", "page": 903, "slot": 1, "parallel": "Base", "serial": null, "rookie": false, "allStar": false, "debutStamp": false, "insert": null, "subset": null, "podYear": null, "rarity": "Common", "price": [0.25, 1], "product": "2021 Topps Opening Day", "cmp": "CMP044312", "tags": ["Base"], "bio": {"ht": "6'4\"", "wt": 225, "bt": "L / L", "born": "12-4-92, Seattle, WA", "how": "Drafted by the Rays in the 1st round, June 2011"}, "stats": {"label": "Major league record (from the card back)", "cols": ["Club", "G", "W", "L", "SV", "SO", "ERA"], "rows": [["2016", "Rays", "19", "6", "8", "0", "98", "3.54"], ["2017", "Rays", "24", "5", "7", "0", "119", "4.04"], ["2018", "Rays", "31", "21", "5", "0", "221", "1.89"], ["2019", "Rays", "23", "6", "8", "0", "147", "4.29"], ["2020", "Rays", "11", "4", "2", "0", "63", "3.24"], ["Career", "", "108", "42", "30", "0", "648", "3.24"]]}, "story": "Former teammate Chris Archer signed a jersey for him with the message that anything short of the Hall of Fame would be a disappointment.", "makes": ["White border with the Opening Day logo on the front", "Back code CMP044312, the regular base code"], "confirm": "Regular base card. The Opening Day Edition parallel has blue foil, which this card does not have, and this number is not on the 30-card photo variation list.", "relook": null, "hof": false, "singles": false},
 {"id": "od21-176", "img": "od21-176", "set": "od21", "num": "176", "player": "Joey Bart", "team": "Giants", "abbr": "SF", "pos": "Catcher", "added": "2026-12-30", "page": 903, "slot": 2, "parallel": "Base", "serial": null, "rookie": true, "allStar": false, "debutStamp": false, "insert": null, "subset": null, "podYear": null, "rarity": "Common", "price": [0.25, 1.5], "product": "2021 Topps Opening Day", "cmp": "CMP044312", "tags": ["Base", "Rookie Card (RC)"], "bio": {"ht": "6'2\"", "wt": 238, "bt": "R / R", "born": "12-15-96, Buford, GA", "how": "Drafted by the Giants in the 1st round, June 2018"}, "stats": {"label": "Major league record (from the card back)", "cols": ["Club", "G", "AB", "H", "HR", "RBI", "SB", "AVG"], "rows": [["2020", "Giants", "33", "103", "24", "0", "7", "0", ".233"], ["Career", "", "33", "103", "24", "0", "7", "0", ".233"]]}, "story": "His first big-league hit was a 109.5 mph double in his debut on August 20, 2020.", "makes": ["White border with the Opening Day logo on the front", "RC logo on the front: an official rookie card", "Back code CMP044312, the regular base code"], "confirm": "Regular base card. The Opening Day Edition parallel has blue foil, which this card does not have, and this number is not on the 30-card photo variation list.", "relook": null, "hof": false, "singles": false},
@@ -1906,7 +1906,7 @@ CARDS.push(...[
 ;
 /* data-tu14 */
 // ===== 2014 Topps Update =====
-const SET_TU14 = {"key": "2014-topps-update", "name": "2014 Topps Update", "short": "2014 Update", "brand": "Topps", "year": 2014, "sport": "Baseball", "release": "October 15, 2014", "baseSize": 330, "prefix": "US", "cmp": "CMP011480", "copyright": "© 2014 The Topps Company, Inc."};
+const SET_TU14 = {"key": "2014-topps-update", "name": "2014 Topps Update", "short": "2014 Update", "brand": "Topps", "year": 2014, "sport": "Baseball", "release": "Oct 15, 2014", "baseSize": 330, "prefix": "US", "cmp": "CMP011480", "copyright": "© 2014 The Topps Company, Inc."};
 CARDS.push({"id": "tu14-wsprf", "img": "tu14-wsprf", "set": "tu14", "num": "WSP-RF", "player": "Rollie Fingers", "team": "Athletics", "abbr": "OAK", "pos": "Pitcher", "added": "2026-12-30", "page": 905, "slot": 2, "parallel": "Base patch", "serial": null, "rookie": false, "allStar": false, "debutStamp": false, "insert": "World Series MVP Patches", "subset": null, "podYear": null, "rarity": "Uncommon", "price": [4, 14], "product": "2014 Topps Update", "cmp": "CMP011748", "tags": ["Insert", "World Series MVP Patches", "Manufactured patch", "Hall of Fame"], "bio": null, "stats": null, "story": "MVP of the 1974 World Series, when Oakland beat the Dodgers in five close games. He won the opener with 4 1/3 innings of relief and saved the last two games without allowing a run.", "makes": ["Thick card with a stitched \"World Series 1974\" patch", "The patch was made for this card. It was not worn or used in a game", "One of 25 cards in the insert, one per retail blaster box", "No serial number", "Back code CMP011748, the World Series MVP Patches code"], "confirm": "Regular World Series MVP Patch. The WSP-RF number and back code CMP011748 match, and this insert has only one version.", "relook": null, "hof": true, "singles": false, "land": true});
 
 ;
@@ -8688,6 +8688,146 @@ function cityCard(c) {
 }
 
 ;
+/* data-sets */
+// Six fun observations for every set on the Sets & Editions tab: three or so about the set, the rest about the owner's own cards.
+// Each row is [heading, text, source link, source name]. Counts are worked out live from CARDS. SET_FUN[set](cards, tools).
+const SET_TOOLS = (() => {
+  const inches = (c) => { const m = /(\d)'\s*(\d+)/.exec((c.bio && c.bio.ht) || ""); return m ? m[1] * 12 + +m[2] : 0; };
+  const names = (L) => { const u = [...new Set(L.map((c) => c.player))]; return u.length > 3 ? `${u.length} players` : u.length > 1 ? u.slice(0, -1).join(", ") + " and " + u[u.length - 1] : u[0]; };
+  const ft = (n) => `${Math.floor(n / 12)}'${n % 12}"`;
+  return {
+    n: (C, f) => C.filter(f).length,
+    teams: (C) => new Set(C.map((c) => c.team)).size,
+    born: (C, re) => C.filter((c) => c.bio && re.test(c.bio.born || "")).length,
+    gap: (C) => { const L = C.filter(inches), hi = Math.max(...L.map(inches)), lo = Math.min(...L.map(inches)), at = (x) => names(L.filter((c) => inches(c) === x)); return `The tallest here: ${at(hi)} at ${ft(hi)}. The shortest: ${at(lo)} at ${ft(lo)}. That is a ${hi - lo}-inch gap.`; },
+    topTeam: (C) => { const m = {}; C.forEach((c) => { const t = cityTeam(c.team, cardSet(c).year, cardSet(c).sport); m[t] = (m[t] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; },
+    of: (C, p) => C.filter((c) => c.player === p).length,
+  };
+})();
+const SET_FUN = {
+  cu26: (C, t) => [
+    ["A rookie-heavy set", "113 of the 200 base cards are rookies, more than half the set.", "https://www.hobbymonitor.com/insights/2026-topps-chrome-update-series-baseball-the-complete-odds-parallel-and-print-run-breakdown", "HobbyMonitor"],
+    ["197 cards like no other", "The biggest chase is 197 Debut Patch Autographs. Only one of each was made.", "https://www.rookiedesk.com/blog/2026-topps-chrome-update-series-baseball-checklist", "RookieDesk"],
+    ["Three cards for one rookie", "Travis Bazzana of the Cleveland Guardians has three different base cards: USC16, USC49 and USC119.", "https://cardcollectingdaily.com/2026-topps-chrome-update-series-baseball-checklist/", "Card Collecting Daily"],
+    ["One catcher, two teams", "Adley Rutschman is in the set twice: with the Baltimore Orioles on USC131 and the Boston Red Sox on USC189.", "https://cardcollectingdaily.com/2026-topps-chrome-update-series-baseball-checklist/", "Card Collecting Daily"],
+    ["Your shiny pile", `You have ${t.n(C, (c) => /X-Fractor/i.test(c.parallel))} X-Fractors, the ones with the checkerboard shine.`],
+    ["Your most repeated player", `Yordan Alvarez of the Houston Astros shows up on ${t.of(C, "Yordan Alvarez")} of your ${C.length} cards.`],
+  ],
+  tc26: (C, t) => [
+    ["A comedian signed cards", "Jerry Seinfeld has an autograph in this set. It turns up about once in every 316,000 packs.", "https://baseball.cards/checklists/2026-topps-chrome-baseball/", "Baseball.cards"],
+    ["Players as Minions", "Four players were drawn as Minions for a special insert.", "https://baseball.cards/checklists/2026-topps-chrome-baseball/", "Baseball.cards"],
+    ["Numbered below zero", "FrozenFractor cards carry negative serial numbers, from -1/0 to -5/0.", "https://baseball.cards/checklists/2026-topps-chrome-baseball/", "Baseball.cards"],
+    ["Two groups of rookie signers", "Retail boxes got their own 30-player rookie autograph set, separate from the 94 rookies who signed for hobby boxes.", "https://baseball.cards/checklists/2026-topps-chrome-baseball/", "Baseball.cards"],
+    ["Five stops on the way up", "Your Austin Pope autograph comes from a pitcher who climbed through Missoula, Visalia, Hillsboro, Amarillo and Reno before he reached the Arizona Diamondbacks."],
+    ["A rare pen stroke", `It is one of only ${t.n(CARDS, (c) => /auto/i.test([c.insert, c.parallel, ...(c.tags || [])].join(" ")))} autographs among your ${CARDS.length.toLocaleString()} cards.`],
+  ],
+  tu26: (C, t) => [
+    ["Card number one is a rookie", "The Pittsburgh Pirates' Konnor Griffin opens the set at US1, and this is his first flagship rookie card.", "https://thecollectornation.com/releases/2026-topps-update-series-baseball", "The Collector Nation"],
+    ["The last word on the season", "Update is the final flagship release of the year, so it catches the trades and call-ups the earlier sets missed.", "https://www.topps.com/pages/topps-updates-baseball", "Topps"],
+    ["A boxer in your baseball cards", "Your Manny Pacquiao card marks the first pitch he threw at Yankee Stadium on April 7, 2026."],
+    ["Your top team", `The ${t.topTeam(C)[0]} lead your Update cards with ${t.topTeam(C)[1]}.`],
+    ["A reliever steals the show", `Blake Treinen of the Los Angeles Dodgers is on ${t.of(C, "Blake Treinen")} of your cards.`],
+    ["A big rookie class", `${t.n(C, (c) => c.rookie)} of your ${C.length} Update cards are rookies. That is ${Math.round(t.n(C, (c) => c.rookie) / t.n(CARDS, (c) => c.rookie) * 100)}% of all the rookies in your collection.`],
+  ],
+  ts126: (C, t) => [
+    ["Stitched like a jersey", "The left border on each base card copies the stitching on that team's uniform.", "https://gradingonthecurve.com/2026-topps-series-1-baseball-checklist-and-everything-you-need-to-know", "Grading on the Curve"],
+    ["A 75th birthday", "This set kicked off Topps Baseball's 75th anniversary year.", "https://www.breakninja.com/baseball/2026-Topps-Series-1-Baseball-Checklist.php", "Break Ninja"],
+    ["Back to 1991", "The throwback insert borrows the 1991 Topps design, a favorite of collectors who grew up in that era.", "https://gradingonthecurve.com/2026-topps-series-1-baseball-checklist-and-everything-you-need-to-know", "Grading on the Curve"],
+    ["A little of everyone", `Your ${C.length} cards cover ${t.teams(C)} different teams.`],
+    ["A two-time favorite", "Pete Crow-Armstrong of the Chicago Cubs has your top-selling card in this set, and in your 2026 Topps Holiday set too."],
+    ["One in four is a rookie", `${t.n(C, (c) => c.rookie)} of your ${C.length} Series 1 cards are rookies.`],
+  ],
+  h26: (C, t) => [
+    ["A pack a day", "The Advent calendar holds 24 packs, one for each day of the countdown to Christmas.", "https://cardmagsdirect.com/2026-topps-holiday-baseball-checklist/", "Card Mags Direct"],
+    ["Numbers with a meaning", "Menorah cards are limited to 8 copies, the same as the eight nights of Hanukkah.", "https://baseballcardpedia.com/index.php/2026_Topps_Holiday", "BaseballCardPedia"],
+    ["Snow Days are new", "The Snow Days insert made its first appearance in this set.", "https://cardmagsdirect.com/2026-topps-holiday-baseball-checklist/", "Card Mags Direct"],
+    ["Your holiday regulars", `Shohei Ohtani of the Los Angeles Dodgers and Tarik Skubal of the Detroit Tigers are your most repeated stars. Between them they fill ${t.of(C, "Shohei Ohtani") + t.of(C, "Tarik Skubal")} of your ${C.length} spots.`],
+    ["Big and small", t.gap(C)],
+    ["Dressed in plaid", `${t.n(C, (c) => c.parallel === "Holiday Plaid")} of your cards wear the Holiday Plaid border.`],
+  ],
+  h25: (C, t) => [
+    ["Ohtani opens and closes it", "Shohei Ohtani of the Los Angeles Dodgers is both the first card, H1, and the last card, H200.", "https://hobbycardindex.com/hubs/2025-topps-holiday-baseball/", "Hobby Card Index"],
+    ["It started at one store", "Topps Holiday began in 2016 as a Walmart exclusive.", "https://sportscollectorsdigest.com/stocking-stuffers-holiday-themed-trading-cards-a-perfect-christmas-gift-for-sports-collectors", "Sports Collectors Digest"],
+    ["A rookie-filled stocking", "61 of the 200 base cards are rookies.", "https://hobbycardindex.com/hubs/2025-topps-holiday-baseball/", "Hobby Card Index"],
+    ["A father and son together", "One of your buyback cards shows Vladimir Guerrero Sr. and Vladimir Guerrero Jr. side by side."],
+    ["Your most repeated players", `You have ${t.of(C, "Aaron Judge")} cards of Aaron Judge of the New York Yankees and ${t.of(C, "Luis Arraez")} of Luis Arraez.`],
+    ["From Japan to the tree", `${t.born(C, /Japan/)} of your ${C.length} cards show a player born in Japan.`],
+  ],
+  her26: (C, t) => [
+    ["A space shuttle card", "The set borrows the 1977 Topps look, and one insert honors the Enterprise shuttle from that year.", "https://baseball.cards/checklists/2026-topps-heritage-baseball/", "Baseball.cards"],
+    ["Named for an energy crisis", "The Raw Power insert nods to the U.S. Department of Energy, created in 1977.", "https://baseball.cards/checklists/2026-topps-heritage-baseball/", "Baseball.cards"],
+    ["Say it with a nickname", "Ten cards have a variation that swaps the player's name for his nickname.", "https://baseball.cards/checklists/2026-topps-heritage-baseball/", "Baseball.cards"],
+    ["The ghost of 1977", "The original 1977 set had a Reggie Jackson card with the Baltimore Orioles that never came out. Fewer than ten proofs are known.", "https://baseballcardpedia.com/index.php/1977_Topps", "BaseballCardPedia"],
+    ["Big and small", t.gap(C)],
+    ["Your top team", `The ${t.topTeam(C)[0]} lead your Heritage cards with ${t.topTeam(C)[1]}.`],
+  ],
+  pe25: (C, t) => [
+    ["Late to its own year", "The cards say 2025, but the set came out on February 18, 2026.", "https://www.hobbymonitor.com/release/2025-panini-prospect-edition-baseball-checklist", "HobbyMonitor"],
+    ["27 ways to print one card", "Each of the 200 base cards comes in 27 parallel versions.", "https://www.hobbymonitor.com/release/2025-panini-prospect-edition-baseball-checklist", "HobbyMonitor"],
+    ["No logos anywhere", "Panini has no MLB license, so the cards show a city name and leave the team logos off."],
+    ["The famous bat boy", "Your Darren Baker card shows the 3-year-old bat boy J.T. Snow scooped away from home plate in the 2002 World Series, all grown up.", "https://www.mlb.com/news/darren-baker-dusty-baker-son-called-up-by-nationals?t=mlb-pipeline-coverage", "MLB.com"],
+    ["Small stack, rare cards", `${t.n(C, (c) => c.serial)} of your ${C.length} cards are numbered, with their place in the print run stamped on the card.`],
+    ["Spread across the map", `Your ${C.length} cards cover ${t.teams(C)} different teams.`],
+  ],
+  od21: (C, t) => [
+    ["Mascots get cards too", "A 24-card insert is all mascots, including Mr. and Mrs. Met of the New York Mets.", "https://www.cardboardconnection.com/2021-topps-opening-day-baseball-cards", "Cardboard Connection"],
+    ["No empty packs", "Every pack came with one insert card.", "https://www.cardboardconnection.com/2021-topps-opening-day-baseball-cards", "Cardboard Connection"],
+    ["Longest odds in the set", "The one-of-one Black cards turn up once in 18,235 packs.", "https://baseballcardpedia.com/index.php/2021_Topps_Opening_Day", "BaseballCardPedia"],
+    ["No two teams alike", `Your ${C.length} cards come from ${t.teams(C)} different teams.`],
+    ["Rings for his friends", "The back of your Rhys Hoskins card tells how he secretly bought championship rings for his college teammates."],
+    ["A loud first hit", "Joey Bart's first big-league hit was a double that left the bat at 109.5 mph, according to the back of your card."],
+  ],
+  tu14: (C, t) => [
+    ["One in every box", "Each retail blaster box came with one commemorative patch card like yours.", "https://www.cardboardconnection.com/2014-topps-update-series-baseball-cards", "Cardboard Connection"],
+    ["Reggie gets two", "Reggie Jackson has two of the 25 patches, one with the Oakland A's and one with the New York Yankees.", "https://www.cardboardconnection.com/2014-topps-update-series-baseball-cards", "Cardboard Connection"],
+    ["Two rookies to hunt for", "Mookie Betts (US26) and Jacob deGrom (US50) both have rookie cards in this set.", "https://www.collectioncount.com/checklists/2014-topps-update-baseball/", "CollectionCount"],
+    ["A reliever won the MVP", "Your Rollie Fingers patch marks the 1974 World Series. He won the opener with 4 1/3 innings of relief and saved the last two games."],
+    ["A Hall of Famer", `Fingers is in Cooperstown, so your card counts toward the ${t.n(CARDS, (c) => c.hof)} Hall of Famer cards in your collection.`],
+    ["One card, big impact", `By price, it ranks number ${t.rank(C[0])} out of all ${CARDS.length.toLocaleString()} cards you own.`],
+  ],
+  t87: (C, t) => [
+    ["A 25-year callback", "The wood-grain border honors the 1962 Topps set, which looked the same way 25 years earlier.", "https://baseballhall.org/discover-more/stories/card-corner/the-original-hitman-mike-easler", "the Baseball Hall of Fame"],
+    ["The gold cup came back", "The rookie gold cup returned to Topps cards for the first time since 1978.", "https://www.sportingnews.com/us/baseball/news/iconic-1987-topps-set-still-loved-collectors-35th-anniversary/xwyb3o6qkxzxznnriwdhxkip", "Sporting News"],
+    ["Millions of each card", "About 2.5 million copies of every card are thought to exist, which is why most still cost pocket change.", "https://www.si.com/collectibles/the-8-most-iconic-baseball-card-sets-of-the-1980s", "Sports Illustrated"],
+    ["Born in Paris", "Steve Jeltz, the shortstop on your Philadelphia Phillies card, was born in Paris, France."],
+    ["A full house", "Tony Armas, on one of your cards, was one of 14 children."],
+    ["Cuffs and The Inspector", "Your Bill Caudill card belongs to a pitcher with two nicknames: Cuffs and The Inspector."],
+  ],
+  t89: (C, t) => [
+    ["Draft picks arrive", "This was the first Topps base set to include the previous year's draft picks.", "https://www.cardboardconnection.com/1989-topps-baseball-cards", "Cardboard Connection"],
+    ["The one everyone wanted", "Randy Johnson's rookie card from this set ranks 54th on Topps' list of its 60 greatest cards.", "https://www.sportscollectorsdaily.com/15-cards-for-50-cents-1989-topps-baseball-set-turns-30/", "Sports Collectors Daily"],
+    ["A new feature on the back", "The Monthly Scoreboard, a small month-by-month stat box, made its first appearance here.", "https://www.cardboardconnection.com/1989-topps-baseball-cards", "Cardboard Connection"],
+    ["Christmas babies", "Your two Hall of Famers were born a day apart on the calendar: Rickey Henderson on December 25 and Carlton Fisk on December 26."],
+    ["Perfect, two years later", "Dennis Martinez, born in Granada, Nicaragua, threw a perfect game on July 28, 1991, two years after your card came out."],
+    ["93 steals in a year", "Rickey Henderson of the New York Yankees had just stolen 93 bases in 1988 when your card was printed."],
+  ],
+  f90: (C, t) => [
+    ["The $758,000 common card", "A Jose Uribe #74 was once listed online for up to $758,000. It is really worth pocket change, and you own one.", "https://www.golfdigest.com/story/are-people-laundering-money-through-a-dollar758000-jose-uribe-baseball-card", "Golf Digest"],
+    ["Numbered by the standings", "Teams are in order of how they finished in 1989, so the champion Oakland A's come first.", "https://www.baseballcardpedia.com/index.php/1990_Fleer", "BaseballCardPedia"],
+    ["A Canadian twin", "1990 was the only year Fleer also made a Canadian edition.", "https://www.ballcardz.com/blog/1990-fleer-baseball-cards-errors-variations-guide/", "Ballcardz"],
+    ["Big and small", t.gap(C)],
+    ["California leads the way", `${t.born(C, /\b(CA|Calif(ornia|\.)?)\b/)} of your ${C.length} cards show a player born in California.`],
+    ["Your biggest set", `1990 Fleer makes up ${Math.round(C.length / CARDS.length * 100)}% of your whole collection.`],
+  ],
+  d90: (C, t) => [
+    ["A record size", "At 716 cards, this was the largest Donruss set up to that point.", "https://baseballcardpedia.com/index.php/1990_Donruss", "BaseballCardPedia"],
+    ["Printed backwards", "Juan Gonzalez #33 was first printed with the photo flipped the wrong way.", "https://baseballcardpedia.com/index.php/1990_Donruss", "BaseballCardPedia"],
+    ["Ketchup borders", "Collectors call the speckled red border ketchup splatter.", "https://rookiecardprices.com/price-guide/baseball/1990-donruss-baseball/", "Rookie Card Prices"],
+    ["The wrong pitcher", "One version of the John Smoltz MVP card shows his Atlanta Braves teammate Tom Glavine.", "https://www.radicards.com/baseball/1990-donruss-baseball-errors-checklist/", "Radicards"],
+    ["A puzzle in the packs", "Packs came with puzzle pieces that build a picture of Carl Yastrzemski of the Boston Red Sox.", "https://www.si.com/collectibles/the-top-6-most-valuable-and-iconic-1990-donruss-baseball-cards", "Sports Illustrated"],
+    ["First pitch, first homer", "Jay Bell, your one card from this set, homered on the first big-league pitch he ever saw, off Bert Blyleven."],
+  ],
+  nba26: (C, t) => [
+    ["Topps is back", "Topps regained the NBA license for 2025-26, its first since 2009-10.", "https://www.nba.com/news/fanatics-nba-nbpa-multiyear-partnership", "NBA.com"],
+    ["Rookies saved for last", "The 45 rookies close out the set at #256 to #300, starting with AJ Dybantsa.", "https://www.rookiedesk.com/blog/2026-27-topps-flagship-basketball-checklist", "RookieDesk"],
+    ["LeBron in a new jersey", "One short print shows LeBron James with the Philadelphia 76ers.", "https://basketball.cards/checklists/2026-27-topps-flagship-basketball/", "Basketball.cards"],
+    ["Nearly two for one", "Shaquille O'Neal at 325 pounds weighs almost twice as much as Christian Anderson Jr. at 165. You have both."],
+    ["Your top team", `The ${t.topTeam(C)[0]} lead your basketball cards with ${t.topTeam(C)[1]}.`],
+    ["Legends in the mix", `${t.n(C, (c) => c.hof)} of your ${C.length} basketball cards show a Hall of Famer.`],
+  ],
+};
+
+;
 /* binders */
 // ===== Physical binders =====
 // Each card style lives in its own binder at home. "pages" lists the upload page numbers
@@ -9979,20 +10119,72 @@ window.PIC = (() => {
   }
 
   /* ---------- Sets & editions ---------- */
+  // Every set is a closed drop-down. Its contents are built the first time it opens, always in the same order:
+  // about, eight facts, six observations, checklist, then whatever is special to that set.
+  const SET_PAGES = { cu26: cu26Section, tc26: tc26Section, tu26: tuSection, ts126: ts1Section, h26: h26Section, h25: h25Section, her26: her26Section, pe25: pe25Section, od21: od21Section, tu14: tu14Section, t87: t87Section, t89: t89Section, f90: f90Section, d90: d90Section, nba26: nba26Section };
+  const openSets = new Set();
+  const pctOf = (a, b) => { const p = a / b * 100; return (p && p < 10) || p > 99 ? p.toFixed(1) : Math.round(p); };
+  const setCards = (k) => CARDS.filter((c) => c.set === k);
+  // how many different base numbers are owned, read from the set's own page so both always agree
+  function setParts(k) {
+    const box = document.createElement("div"); box.innerHTML = SET_PAGES[k]();
+    const main = box.querySelector(".section"), facts = [...main.querySelectorAll(":scope > .facts > .fact")];
+    const val = (f) => f.querySelector(".v").textContent, key = (f) => f.querySelector(".k").textContent;
+    const prog = facts.find((f) => / progress$/.test(key(f)));
+    return { box, main, have: parseInt(val(prog), 10), only: facts.filter((f) => !/ progress$|^(Rookies owned|Rookie cards|Hall of Famers|All inserts|Holiday cards owned)$/.test(key(f))).map((f) => [key(f), val(f)]) };
+  }
+  const setProg = {};
+  const progOf = (k) => setProg[k] || (setProg[k] = setParts(k).have);
+  function fillSet(d) {
+    const k = d.dataset.set, body = d.querySelector(".setbody"); if (body.firstChild) return;
+    const C = setCards(k), s = cardSet(C[0]), { main, box, have, only } = setParts(k);
+    const ranked = CARDS.slice().sort((a, b) => (mid(b) || 0) - (mid(a) || 0)), best = ranked.find((c) => c.set === k && soldOf(c)) || ranked.find((c) => c.set === k);
+    const tile = (a, b) => `<div class="fact"><div class="k">${a}</div><div class="v">${b}</div></div>`;
+    if (s.cmp && !only.some((o) => o[0] === "Regular back code")) only.push(["Regular back code", s.cmp]);
+    const fun = SET_FUN[k](C, { ...SET_TOOLS, rank: (c) => ranked.indexOf(c) + 1 });
+    const list = main.querySelector(":scope > .checklist"), cap = list.previousElementSibling && list.previousElementSibling.tagName === "H3" ? list.previousElementSibling : null;
+    const tip = list.dataset.ck ? "Photos are cards you own. Ghosts are cards you still need. Tap either one." + (list.querySelector(".hv") ? " A dot means that number has a rarer version." : "") : "These are the cards you own. Tap one to open it.";
+    body.innerHTML = `<h3>About this set</h3><p class="story muted">${main.querySelector(".story").innerHTML}</p>
+      <h3>Set facts</h3><div class="facts setfacts">${tile("Released", esc(s.release))}${tile("Cards in the set", s.baseSize)}${tile("Cards you own", C.length)}${tile("Set progress", `${have} / ${s.baseSize} (${pctOf(have, s.baseSize)}%)`)}${tile("Rookies", C.filter((c) => c.rookie).length)}${tile("Hall of Famers", C.filter((c) => c.hof).length)}${tile("Inserts", C.filter((c) => c.insert).length)}<button type="button" class="fact" data-card="${best.id}"><span class="k">Top sold price</span><span class="v">${esc(best.player)} · ${priceHTML(best)}</span></button></div>
+      <h3>Six fun observations</h3><ol class="funs">${fun.map(([h, x, u, n]) => `<li><b>${esc(h)}</b><p>${esc(x)}${u ? ` <a href="${u}" target="_blank" rel="noopener">From ${esc(n)}</a>` : ""}</p></li>`).join("")}</ol>
+      <h3>Checklist</h3><p class="explain">${tip}</p><div class="slot"></div>
+      <h3>Only in this set</h3><div class="facts">${only.map(([a, b]) => tile(esc(a), esc(b))).join("")}</div><div class="extra"></div>`;
+    const rest = []; for (let x = list.nextElementSibling; x; x = x.nextElementSibling) rest.push(x);
+    if (cap) cap.remove();
+    body.querySelector(".slot").replaceWith(list);
+    const extra = body.querySelector(".extra"); extra.append(...rest); main.remove(); extra.append(...box.childNodes);
+    decorateChecklists(body);
+  }
   function renderSets() {
+    const row = (k) => { const C = setCards(k), s = cardSet(C[0]), h = progOf(k); return `<details class="setdd" data-set="${k}"><summary><span class="sd-n"><b>${esc(s.name)}</b><small>${esc(s.release)} · ${C.length} card${C.length === 1 ? "" : "s"} owned</small></span><span class="sd-p"><small>${h} of ${s.baseSize}</small><i><u style="width:${Math.max(h ? 2 : 0, h / s.baseSize * 100)}%"></u></i></span></summary><div class="setbody"></div></details>`; };
+    const keys = Object.keys(SET_PAGES).filter((k) => setCards(k).length), bb = keys.filter((k) => k !== "nba26"), bk = keys.filter((k) => k === "nba26");
+    const jump = (id, n, L) => `<a class="pill" href="#sets" onclick="document.getElementById('${id}').scrollIntoView({behavior:'smooth'});return false">${n} · ${L.length} set${L.length === 1 ? "" : "s"}</a>`;
+    app.innerHTML = `<section class="view">
+      <div class="head"><div><h1>Sets &amp; Editions</h1><p>Tap a set to open it. Each one has its facts, six fun observations, a checklist and every version to look for.</p></div></div>
+      <div class="pills" style="margin-bottom:var(--space-4)">${jump("sets-baseball", "Baseball", bb)}${jump("sets-basketball-h", "Basketball", bk)}</div>
+      <h2 class="sporthead" id="sets-baseball">Baseball</h2>${bb.map(row).join("")}
+      <h2 class="sporthead" id="sets-basketball-h" style="margin-top:var(--space-8)">Basketball</h2>${bk.map(row).join("")}</section>`;
+    app.querySelectorAll(".setdd").forEach((d) => {
+      d.addEventListener("toggle", () => { if (d.open) { fillSet(d); openSets.add(d.dataset.set); } else openSets.delete(d.dataset.set); });
+      if (openSets.has(d.dataset.set)) { fillSet(d); d.open = true; }
+    });
+  }
+  function tc26Section() {
+    const s = SET_TC26, T = setCards("tc26");
+    return `<div class="section"><h2>${s.name}</h2><p class="story muted">The main 2026 Chrome release: a 300-card set printed on shiny chrome stock. Your card is a signed rookie insert, so it does not count toward the 300 base cards.</p>
+      <div class="facts"><div class="fact"><div class="k">Base set progress</div><div class="v">${new Set(T.filter((c) => /^\d+$/.test(c.num)).map((c) => c.num)).size} / ${s.baseSize}</div></div><div class="fact"><div class="k">Rookie autographs</div><div class="v">${T.filter((c) => /auto/i.test(c.insert || "")).length}</div></div></div>
+      <div class="checklist">${T.map((c) => `<span class="ck have" style="width:auto;padding:0 10px" data-card="${c.id}" title="${esc(c.player)}">${esc(c.num)}</span>`).join("")}</div></div>`;
+  }
+  function cu26Section() {
     const s = SET_CU26; const CU = CARDS.filter((c) => c.product === "2026 Topps Chrome Update"); const have = new Map(CU.filter((c) => /^USC\d/.test(c.num)).map((c) => [parseInt(c.num.replace(/\D/g, "")), c]));
     const owned = new Set(CU.flatMap((c) => [c.parallel, /^Red White/.test(c.parallel) ? "" : c.parallel.split(" ")[0]]));
-    app.innerHTML = `<section class="view">
-      <div class="head"><div><h1>Sets &amp; Editions</h1><p>Every version of each set you own, so you always know which edition you're holding.</p></div></div>
-      <div class="pills" style="margin-bottom:var(--space-4)"><a class="pill" href="#sets" onclick="document.getElementById('sets-baseball').scrollIntoView({behavior:'smooth'});return false">Baseball · ${new Set(CARDS.filter((c) => c.set !== "nba26").map((c) => c.set)).size} sets</a><a class="pill" href="#sets" onclick="document.getElementById('sets-basketball-h').scrollIntoView({behavior:'smooth'});return false">Basketball · 1 set</a></div>
-      <h2 class="sporthead" id="sets-baseball">Baseball</h2>
-      <div class="section">
+    return `<div class="section">
         <h2>${s.name}</h2>
         <p class="story muted" style="margin-bottom:var(--space-4)">Released ${s.release}. ${s.baseSize}-card base set numbered ${s.prefix}1 to ${s.prefix}${s.baseSize}. The back code on regular cards is ${s.cmp}.</p>
         <div class="facts" style="margin-bottom:var(--space-4)">
           <div class="fact"><div class="k">Base set progress</div><div class="v">${have.size} / ${s.baseSize} (${((have.size / s.baseSize) * 100).toFixed(1)}%)</div></div>
           <div class="fact"><div class="k">Rookies owned</div><div class="v">${CU.filter((c) => c.rookie).length}</div></div>
-          <div class="fact"><div class="k">Inserts owned</div><div class="v">${new Set(CU.filter((c) => c.insert).map((c) => c.insert)).size} of ${INSERTS_CU26.length} types</div></div>
+          <div class="fact"><div class="k">Insert types owned</div><div class="v">${new Set(CU.filter((c) => c.insert).map((c) => c.insert)).size} of ${INSERTS_CU26.length} types</div></div>
         </div>
         <h3 style="font-size:var(--text-sm);margin-bottom:var(--space-2)">Base checklist: player photos are cards you own (tap one), ghosts are cards you still need (tap one to see who it is)</h3>
         <div class="checklist" data-ck="cu26">${Array.from({ length: s.baseSize }, (_, i) => { const c = have.get(i + 1); return c ? `<span class="ck have" data-card="${c.id}" title="#${s.prefix}${i + 1} ${esc(c.player)}">${i + 1}</span>` : `<span class="ck" title="#${s.prefix}${i + 1}">${i + 1}</span>`; }).join("")}</div>
@@ -10016,11 +10208,8 @@ window.PIC = (() => {
           <div class="section"><h2>Inserts in this set</h2><div class="pills">${INSERTS_CU26.map((i) => `<span class="pill">${esc(i)}</span>`).join("")}</div>
             <p class="explain">Inserts are separate mini-sets with their own designs. Autumn Ascensions cards get their own filter on the Collection page.</p></div>
         </div>
-      </div>${tuSection()}${ts1Section()}${h26Section()}${h25Section()}${her26Section()}${pe25Section()}${od21Section()}${tu14Section()}${t87Section()}${t89Section()}${f90Section()}${d90Section()}<h2 class="sporthead" id="sets-basketball-h" style="margin-top:var(--space-8)">Basketball</h2>${nba26Section()}</section>`;
-
-    decorateChecklists(app);
+      </div>`;
   }
-
 
   document.addEventListener("input", (e) => { if (!e.target.classList || !e.target.classList.contains("h25find")) return; const q = e.target.value.toLowerCase(); e.target.parentElement.querySelectorAll("tbody tr").forEach((tr) => { tr.style.display = tr.textContent.toLowerCase().includes(q) ? "" : "none"; }); });
 

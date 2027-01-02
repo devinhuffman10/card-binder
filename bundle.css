@@ -606,6 +606,28 @@ th { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
 .tabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px calc(100% - 44px), transparent); }
 .rldone { margin-bottom: var(--space-4); } .rldone > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: list-item; line-height: 32px; } .rldone .n { color: var(--muted); margin-left: 4px; }
 
+/* Sets & Editions: one drop-down per set, same layout inside each */
+.setdd { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: var(--space-3); }
+.setdd > summary { display: flex; align-items: center; gap: var(--space-4); padding: 14px var(--space-5); min-height: 64px; cursor: pointer; list-style: none; border-radius: var(--radius); }
+.setdd > summary::-webkit-details-marker { display: none; }
+.setdd > summary::after { content: ""; width: 9px; height: 9px; flex: none; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.setdd[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.setdd > summary:hover { background: var(--surface-2); } .setdd > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.setdd small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.sd-n { flex: 1; min-width: 0; } .sd-n b { display: block; font-size: 17px; line-height: 1.3; }
+.sd-p { width: 150px; flex: none; text-align: right; } .sd-p i { display: block; height: 7px; margin-top: 5px; border-radius: 9px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; } .sd-p u { display: block; height: 100%; background: var(--accent); }
+.setbody { padding: 0 var(--space-5) var(--space-5); border-top: 1px solid var(--border); }
+.setbody > h3 { font-size: 16px; margin: var(--space-5) 0 var(--space-2); }
+.setbody > .explain { margin: 0 0 var(--space-3); } .setbody .extra > * { margin-top: var(--space-4) !important; } .setbody .extra > p:empty { display: none; }
+.setfacts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+button.fact { border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; } button.fact span.k, button.fact > span.v { display: block; } button.fact:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.funs { list-style: none; counter-reset: fun; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.funs li { counter-increment: fun; position: relative; padding: var(--space-3) var(--space-3) var(--space-3) 46px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.funs li::before { content: counter(fun); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--accent); color: var(--surface); }
+.funs b { font-size: 15px; } .funs p { margin: 3px 0 0; font-size: 14px; line-height: 1.5; } .funs a { display: inline-block; color: var(--accent); font-size: 13px; padding: 2px 0; }
+@media (max-width: 900px) { .funs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .funs { grid-template-columns: 1fr; } .setfacts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .setdd > summary { padding: 12px var(--space-4); gap: var(--space-3); } .sd-p { width: 76px; } .setbody { padding: 0 var(--space-4) var(--space-4); } .setbody .two { grid-template-columns: minmax(0, 1fr); } .setbody .extra .section { padding: var(--space-3); } }
+
 /* ===== Card finishes: a glint that matches how each card is printed =====
    Every card gets one <i class="gl"> layer. The finish class (gl-xfractor, gl-plaid, ...)
    sets the artwork; a light band (the mask) sweeps across it like a lamp moving over the card.
