@@ -9333,7 +9333,7 @@ window.PIC = (() => {
     { key: "color", label: "Color match", test: (c) => !!matchOf(c).c },
     { key: "jersey", label: "Number match", test: (c) => !!matchOf(c).j },
     ...HOLDERS.map((h) => ({ key: "holder-" + h.id, label: h.label, test: (c) => c.holder === h.id })),
-    { key: "relook", label: "Needs a look", test: isLook },
+    { key: "relook", label: "Needs a look", test: (c) => needsLook(c) },
   ];
   const state = { q: "", on: new Set(), eds: new Set(), edq: "", edOpen: false, sort: "price-desc", team: "all", rarity: "all", set: "all", sport: "all", binderPage: 1, binder: BINDERS[0].id, bsel: "all" };
 
@@ -9793,7 +9793,7 @@ window.PIC = (() => {
           </div>
         </div>
         <div>
-          ${isLook(c) ? `<div class="callout"><h3>Needs a look: ${esc(c.relook.title)}</h3>${checkGuide(c.relook)}${checkButtons(c)}</div>` : c.relook ? `<div class="callout ${isErr(c) ? "err" : "ok"}"><h3>${isErr(c) ? "Confirmed error card" : "Version confirmed"}: ${esc(c.relook.title.replace(/^Error card:\s*/i, ""))}</h3><p>${esc(c.relook.text)}</p></div>` : `<div class="callout ok"><h3>Edition confirmed</h3><p>${c.confirm ? esc(c.confirm) : esc(c.parallel) + " card. This card number has no known short-print or error versions to check."}</p></div>`}
+          ${isLook(c) ? `<div class="callout"><h3><span class="ck-state">${needsLook(c) ? "Needs a look" : "Checked"}</span>: ${esc(c.relook.title)}</h3>${checkGuide(c.relook)}${checkButtons(c)}</div>` : c.relook ? `<div class="callout ${isErr(c) ? "err" : "ok"}"><h3>${isErr(c) ? "Confirmed error card" : "Version confirmed"}: ${esc(c.relook.title.replace(/^Error card:\s*/i, ""))}</h3><p>${esc(c.relook.text)}</p></div>` : `<div class="callout ok"><h3>Edition confirmed</h3><p>${c.confirm ? esc(c.confirm) : esc(c.parallel) + " card. This card number has no known short-print or error versions to check."}</p></div>`}
           <div class="section"><h2>Card facts</h2>${specBlock(c)}
             <div class="facts">
               <div class="fact where${c.holder ? " held" : ""}"><div class="k">Where to find it</div><div class="v">${c.holder ? esc(holderOf(c).long.replace(/^a /, "")) : esc(binderLabel(c))}</div></div>
@@ -9961,7 +9961,7 @@ window.PIC = (() => {
         <div class="kpi"><div class="k">All-Stars</div><div class="v">${count(isStar)}</div><div class="s">${count((c) => c.allStar)} are All-Star cards</div></div>
         <div class="kpi"><div class="k">Hall of Famers</div><div class="v">${count((c) => c.hof)}</div><div class="s">Cards of Cooperstown members</div></div>
         <div class="kpi"><div class="k">Parallels</div><div class="v">${count(isParallel)}</div><div class="s">Refractors and colors</div></div>
-        <div class="kpi"><div class="k">Needs a look</div><div class="v" style="color:var(--warn)">${count(isLook)}</div><div class="s">Check these in hand</div></div>
+        <div class="kpi"><div class="k">Needs a look</div><div class="v" style="color:var(--warn)">${count(needsLook)}</div><div class="s">Check these in hand</div></div>
         <div class="kpi"><div class="k">Error cards</div><div class="v" style="color:var(--err)">${count(isErr)}</div><div class="s">Confirmed printing errors</div></div>
       </div>
       <div class="two">
@@ -10453,6 +10453,13 @@ window.PIC = (() => {
   /* ---------- Needs a look ---------- */
   // Manual review status, set on the site. Starts from c.check in the data ("checked" or "still").
   const CHECK = {}; CARDS.forEach((c) => { if (isLook(c) && c.check) CHECK[c.id] = c.check; });
+  // Checks made on the site are kept in the page address (?checks=), so a refresh or a bookmark keeps them.
+  const BAKED = { ...CHECK }, CODE = { c: "checked", s: "still" };
+  try { (new URL(location.href).searchParams.get("checks") || "").split(".").forEach((x) => { const id = x.slice(0, -2), v = x.slice(-1), c = CARDS.find((k) => k.id === id); if (!c || !isLook(c)) return; if (CODE[v]) CHECK[id] = CODE[v]; else if (v === "n") delete CHECK[id]; }); } catch (e) {}
+  function saveChecks() {
+    const out = CARDS.filter((c) => isLook(c) && CHECK[c.id] !== BAKED[c.id]).map((c) => `${c.id}_${CHECK[c.id] ? CHECK[c.id][0] : "n"}`);
+    try { const u = new URL(location.href); out.length ? u.searchParams.set("checks", out.join(".")) : u.searchParams.delete("checks"); history.replaceState(history.state, "", u); } catch (e) {}
+  }
   const CHECK_LABEL = { checked: "Checked", still: "Still needs a check" };
   function relookLeft() { return CARDS.filter((c) => isLook(c) && CHECK[c.id] !== "checked").length; }
   function updateRelookCount() { const el = $("#relookCount"); if (el) el.textContent = relookLeft() || ""; }
@@ -10462,21 +10469,21 @@ window.PIC = (() => {
       <button type="button" class="chk-b ok" data-chk="${c.id}" data-v="checked" aria-pressed="${s === "checked"}">Checked</button>
       <button type="button" class="chk-b still" data-chk="${c.id}" data-v="still" aria-pressed="${s === "still"}">Still needs a check</button></div>`;
   }
-  function setCheck(id, v) { if (CHECK[id] === v) delete CHECK[id]; else CHECK[id] = v; updateRelookCount(); document.querySelectorAll(`[data-card="${id}"] .rstamp.lk`).forEach((x) => { x.style.display = CHECK[id] === "checked" ? "none" : ""; }); }
+  function setCheck(id, v) { if (CHECK[id] === v) delete CHECK[id]; else CHECK[id] = v; saveChecks(); updateRelookCount(); document.querySelectorAll(`[data-card="${id}"] .rstamp.lk`).forEach((x) => { x.style.display = CHECK[id] === "checked" ? "none" : ""; }); }
   function renderRelook() {
     const all = CARDS.filter(isLook).map(cityCard);
     const rf = state.rlf || "all";
-    const pass = (c) => rf === "all" || (rf === "open" ? !CHECK[c.id] : CHECK[c.id] === rf);
+    const done = (c) => CHECK[c.id] === "checked";
+    const pass = (c) => !done(c) && (rf === "all" || (rf === "open" ? !CHECK[c.id] : CHECK[c.id] === rf));
     const nC = all.filter((c) => CHECK[c.id] === "checked").length, nS = all.filter((c) => CHECK[c.id] === "still").length;
     const nErr = CARDS.filter(isErr).length;
     const label = (c) => `${c.player} ${/^\d+$/.test(c.num) ? "#" : ""}${c.num}`;
-    const summary = () => { const g = (v) => all.filter((c) => CHECK[c.id] === v).map((c) => `${label(c)} (${c.product})`); const a = g("checked"), b = g("still"); return (a.length ? "Checked: " + a.join("; ") : "") + (a.length && b.length ? "\n" : "") + (b.length ? "Still needs a check: " + b.join("; ") : ""); };
     // cards that share the same check are grouped into one row
     const groups = []; const byTitle = {};
     all.forEach((c) => { const k = c.relook.title; if (!byTitle[k]) { byTitle[k] = { title: k, text: c.relook.text, r: c.relook, cards: [] }; groups.push(byTitle[k]); } byTitle[k].cards.push(c); });
     const RANK = { High: 0, Medium: 1, Low: 2 }; groups.sort((a, b) => (RANK[a.r.imp] ?? 3) - (RANK[b.r.imp] ?? 3) || (a.r.eff === "even") - (b.r.eff === "even"));
-    const row = (g) => {
-      const cs = g.cards.filter(pass); if (!cs.length) return "";
+    const row = (g, keep = pass) => {
+      const cs = g.cards.filter(keep); if (!cs.length) return "";
       const one = g.cards.length === 1, c0 = cs[0];
       const st = one ? CHECK[c0.id] || "" : (cs.every((c) => CHECK[c.id] === "checked") ? "checked" : cs.some((c) => CHECK[c.id] === "still") ? "still" : "");
       const ids = cs.map((c) => c.id).join(",");
@@ -10487,13 +10494,13 @@ window.PIC = (() => {
         ${one ? `<div class="rl-what">${esc(g.title)}</div>` : thumbs + `<div class="rl-what">${cs.map((c) => esc(label(c))).join(" · ")}</div>`}
         ${impChips(g.r)}<details class="rl-more"><summary>What to look for and what it means</summary>${checkGuide(g.r, false)}</details>${btns}</div></div>`;
     };
-    const rows = groups.map(row).join("");
+    const rows = groups.map((g) => row(g)).join(""), doneRows = groups.map((g) => row(g, done)).join(""), left = all.length - nC;
     app.innerHTML = `<section class="view">
-      <div class="head"><div><h1>Needs a Look</h1><p>${all.length} card${all.length === 1 ? "" : "s"} to check in hand for a rarer version or print flaw. Mark each one when you've looked.</p><p class="explain">The most important checks come first. Finding the rarer version only adds value. If it turns out to be the regular card, the value stays where it is. Scratches, stains and creases are what bring a card down.</p></div></div>
-      <div class="row rlbar" role="group" aria-label="Show">${[["all", "All", all.length], ["open", "Not reviewed", all.length - nC - nS], ["still", "Still needs a check", nS], ["checked", "Checked", nC]].map(([k, l, n]) => `<button type="button" class="chip" data-rlf="${k}" aria-pressed="${rf === k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
+      <div class="head"><div><h1>Needs a Look</h1><p>${left} card${left === 1 ? "" : "s"} to check in hand for a rarer version or print flaw. Mark each one when you've looked.</p><p class="explain">The most important checks come first. Finding the rarer version only adds value. If it turns out to be the regular card, the value stays where it is. Scratches, stains and creases are what bring a card down.</p></div></div>
+      <div class="row rlbar" role="group" aria-label="Show">${[["all", "All to check", left], ["open", "Not reviewed", left - nS], ["still", "Still needs a check", nS]].map(([k, l, n]) => `<button type="button" class="chip" data-rlf="${k}" aria-pressed="${rf === k}">${l} <span class="n">${n}</span></button>`).join("")}</div>
       ${nErr ? `<p class="explain rl-errnote">Confirmed error cards (${nErr}) aren't listed here since there's nothing to check. <button type="button" class="linkbtn" data-goerr>See them with the Error cards filter</button>.</p>` : ""}
-      ${nC + nS ? `<details class="section rlsave"><summary>Make your checks permanent</summary><p class="explain">Your checks show right away but reset if the page reloads. Copy this list and send it to me, and I'll save it into the site for good.</p><textarea readonly rows="4">${esc(summary())}</textarea></details>` : ""}
-      ${rows || `<div class="empty-state">${all.length ? "No cards in this group." : "Nothing to double-check right now."}</div>`}
+      ${nC ? `<details class="section rldone"${state.rldone ? " open" : ""}><summary>Checked cards <span class="n">${nC}</span></summary><p class="explain">Tap Checked again to move a card back to the list.</p>${doneRows}</details>` : ""}
+      ${rows || `<div class="empty-state">${left ? "No cards in this group." : all.length ? "All done. Every card here has been checked." : "Nothing to double-check right now."}</div>`}
     </section>`;
   }
 
@@ -10595,11 +10602,12 @@ window.PIC = (() => {
   updateRelookCount();
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-chk]");
-    if (b) { e.stopPropagation(); setCheck(b.dataset.chk, b.dataset.v); if (current === "relook" && b.closest("#app")) renderRelook(); else b.parentElement.querySelectorAll("[data-chk]").forEach((x) => x.setAttribute("aria-pressed", CHECK[x.dataset.chk] === x.dataset.v)); return; }
+    if (b) { e.stopPropagation(); setCheck(b.dataset.chk, b.dataset.v); if (current === "relook" && b.closest("#app")) renderRelook(); else b.parentElement.querySelectorAll("[data-chk]").forEach((x) => x.setAttribute("aria-pressed", CHECK[x.dataset.chk] === x.dataset.v)); const h = !b.closest("#app") && document.querySelector(".ck-state"); if (h) { h.textContent = CHECK[b.dataset.chk] === "checked" ? "Checked" : "Needs a look"; if (current === "relook") renderRelook(); } return; }
     const g = e.target.closest("[data-chkg]");
-    if (g) { e.stopPropagation(); const ids = g.dataset.chkg.split(","), v = g.dataset.v; const allSet = ids.every((id) => CHECK[id] === v); ids.forEach((id) => { if (allSet) delete CHECK[id]; else CHECK[id] = v; }); updateRelookCount(); renderRelook(); return; }
+    if (g) { e.stopPropagation(); const ids = g.dataset.chkg.split(","), v = g.dataset.v; const allSet = ids.every((id) => CHECK[id] === v); ids.forEach((id) => { if (allSet) delete CHECK[id]; else CHECK[id] = v; }); saveChecks(); updateRelookCount(); renderRelook(); return; }
     if (e.target.closest("[data-goerr]")) { state.on.clear(); state.on.add("error"); go("collection"); return; }
     const gf = e.target.closest("[data-gfee]"); if (gf) { state.gfee = gf.dataset.gfee; renderGrading(); return; }
+    if (e.target.closest(".rldone > summary")) { state.rldone = !e.target.closest("details").open; return; }
     const f = e.target.closest("[data-rlf]"); if (f) { state.rlf = f.dataset.rlf; renderRelook(); }
   }, true);
   let start = "collection"; try { start = (location.hash || "").slice(1) || "collection"; } catch (e) {}

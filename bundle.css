@@ -225,7 +225,6 @@ th { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
 .glow { animation: glow 1.4s var(--ease); }
 @keyframes glow { 0% { box-shadow: 0 0 0 0 var(--rc); } 40% { box-shadow: 0 0 40px 12px var(--rc); } 100% { box-shadow: var(--shadow-lg); } }
 
-.foot { max-width: 1240px; margin: 0 auto; padding: 0 var(--space-6) var(--space-10); color: var(--faint); font-size: var(--text-xs); }
 
 @media (max-width: 760px) {
   .top-inner { flex-direction: column; align-items: stretch; gap: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-2); }
@@ -531,9 +530,6 @@ th { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
 .chk-b.still[aria-pressed="true"] { background: #d64545; border-color: #d64545; color: #fff; }
 .chk-b:hover { border-color: var(--muted); }
 .rlbar { margin-bottom: var(--space-4); }
-.rlsave { margin-bottom: var(--space-4); }
-.rlsave summary { cursor: pointer; font-weight: 700; }
-.rlsave textarea { width: 100%; font: inherit; font-size: 12px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); resize: vertical; }
 
 /* ---------- Error cards ---------- */
 :root { --err: #b3261e; }
@@ -608,6 +604,7 @@ th { font-size: var(--text-xs); color: var(--muted); font-weight: 500; }
 .tabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
 .tabs.more-l { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 44px), transparent); }
 .tabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px calc(100% - 44px), transparent); }
+.rldone { margin-bottom: var(--space-4); } .rldone > summary { cursor: pointer; font-weight: 700; min-height: 32px; display: list-item; line-height: 32px; } .rldone .n { color: var(--muted); margin-left: 4px; }
 
 /* ===== Card finishes: a glint that matches how each card is printed =====
    Every card gets one <i class="gl"> layer. The finish class (gl-xfractor, gl-plaid, ...)
@@ -856,11 +853,9 @@ body { background: transparent; }
 [data-wall="pinstripe"] #wall { background: repeating-linear-gradient(90deg, #f7f5ee 0 38px, #1d2f57 38px 40px); }
 [data-theme="dark"][data-wall="pinstripe"] #wall { background: repeating-linear-gradient(90deg, #14203f 0 38px, #c9d3e8 38px 39.5px); }
 /* text that would sit straight on a wallpaper gets its own panel */
-html:not([data-wall="none"]) .head, html:not([data-wall="none"]) .foot p, html:not([data-wall="none"]) .sporthead, html:not([data-wall="none"]) .empty-state { background: var(--panel); border-radius: var(--radius); }
+html:not([data-wall="none"]) .head, html:not([data-wall="none"]) .sporthead, html:not([data-wall="none"]) .empty-state { background: var(--panel); border-radius: var(--radius); }
 html:not([data-wall="none"]) .head { padding: var(--space-4) var(--space-5); box-shadow: var(--shadow); }
 html:not([data-wall="none"]) .sporthead { padding: var(--space-3) var(--space-5); border-bottom: 0; }
-html:not([data-wall="none"]) .foot p { padding: var(--space-2) var(--space-4); margin: 0; display: inline-block; color: var(--muted); }
-.foot { color: var(--muted); }
 
 /* header button and panel */
 .lookbtn { margin-left: auto; flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
@@ -912,7 +907,6 @@ dialog.ghost::backdrop { background: rgba(10,14,24,.55); }
   .top-inner { position: relative; }
   .lookbtn { position: absolute; top: 8px; right: 14px; min-height: 38px; }
   .look { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto; max-height: 78dvh; }
-  .foot { padding-left: var(--space-4); padding-right: var(--space-4); }
 }
 @media (hover: none), (pointer: coarse) { .top { background: var(--bg); } }
 html:not([data-theme="dark"]) { --r-common: #667085; --r-uncommon: #1f7f47; --r-legendary: #966800; }
